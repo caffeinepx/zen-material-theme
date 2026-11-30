@@ -1,0 +1,11 @@
+/* ==========================================================================
+   Feature: bold-menus (off by default; install.sh --bold-menus)
+   Menu and panel text in semi-bold. Same selectors as the base menu text
+   rule, appended after it.
+   ========================================================================== */
+menupopup,
+panel,
+menupopup :is(menu, menuitem, menucaption, label, .menu-text, .menu-iconic-text),
+panel :is(label, description, .toolbarbutton-text) {
+  font-weight: 600 !important;
+}

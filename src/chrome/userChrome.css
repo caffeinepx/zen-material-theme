@@ -1,0 +1,730 @@
+/* Generated from src/chrome/userChrome.css by zen-material: the colours
+   live in palette.css, the icon mapping in icons.css. */
+@import url("palette.css");
+@import url("icons.css");
+
+/* ==========================================================================
+   Material / Marble theme for Zen
+   Built on the "new" + "claude" versions, restyled after the GNOME Shell
+   theme Marble-yellow-dark (~/.themes/Marble-yellow-dark):
+   - warm brown-black glass surfaces with a barely-there white edge
+   - filled tonal buttons instead of outlines
+   - solid amber "on" state for selected things (like Quick Settings toggles)
+   - big soft radii: 20px menus, 24px sidebar, 14px tiles, pill icon buttons
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   Transparent window (wallpaper shows through on the new tab page)
+   -------------------------------------------------------------------------- */
+:root {
+  color-scheme: dark !important;
+
+  --lwt-accent-color: transparent !important;
+  --lwt-accent-color-inactive: transparent !important;
+  --lwt-text-color: var(--zm-text) !important;
+  --toolbar-bgcolor: transparent !important;
+  --toolbar-background-color: transparent !important;
+  --toolbox-background-color: transparent !important;
+  --tabpanel-background-color: transparent !important;
+  --chrome-block-background: transparent !important;
+
+  --toolbar-color: var(--zm-text) !important;
+  --toolbar-field-color: var(--zm-text) !important;
+  --toolbar-field-focus-color: var(--zm-text) !important;
+  --toolbar-field-background-color: var(--zm-fill) !important;
+  --toolbar-field-focus-background-color: var(--zm-fill-hover) !important;
+  --toolbar-field-border-color: transparent !important;
+
+  --focus-outline-color: var(--zm-accent-bright) !important;
+}
+
+body {
+  background: transparent !important;
+  background-image: none !important;
+}
+
+#main-window,
+#navigator-toolbox,
+#navigator-toolbox-background,
+.browser-toolbox-background,
+#titlebar,
+.browser-titlebar,
+#toolbar-menubar,
+#TabsToolbar,
+#TabsToolbar-customization-target,
+#nav-bar,
+#PersonalToolbar,
+#browser,
+.browserContainer,
+browser,
+#appcontent,
+#tabbrowser-tabbox,
+#tabbrowser-tabpanels,
+.browserStack {
+  appearance: none !important;
+  background: transparent !important;
+  background-image: none !important;
+  box-shadow: none !important;
+}
+
+#navigator-toolbox::before,
+#navigator-toolbox::after {
+  border: 0 !important;
+  box-shadow: none !important;
+}
+
+#navigator-toolbox,
+#navigator-toolbox toolbar {
+  color: var(--zm-text) !important;
+}
+
+.titlebar-spacer {
+  display: none !important;
+}
+
+/* ==========================================================================
+   Zen sidebar - styled like the Quick Settings panel
+   ========================================================================== */
+
+/* Frame: warm glass, hairline edge, big radius */
+#navigator-toolbox .zen-toolbar-background {
+  background: transparent !important;
+  border: 1px solid var(--zm-edge) !important;
+  border-radius: var(--zm-radius-sidebar) !important;
+}
+
+#navigator-toolbox .zen-toolbar-background::before,
+#navigator-toolbox .zen-toolbar-background::after {
+  border-radius: calc(var(--zm-radius-sidebar) - 1px) !important;
+  outline: none !important;
+}
+
+#navigator-toolbox .zen-toolbar-background::before {
+  background: transparent !important;
+}
+
+#navigator-toolbox .zen-toolbar-background::after {
+  background: var(--zm-surface-sidebar) !important;
+  opacity: 1 !important;
+}
+
+/* Tabs: no borders or Firefox outlines; Material uses fills */
+.tabbrowser-tab .tab-background {
+  border: none !important;
+  outline: none !important;
+  border-radius: var(--zm-radius-tab) !important;
+  box-shadow: none !important;
+  transition: background-color 100ms ease !important;
+}
+
+.tabbrowser-tab .tab-label {
+  color: var(--zm-text) !important;
+}
+
+/* List tabs (regular + pinned): flat rows, tonal on hover */
+.tabbrowser-tab:not([zen-essential]):not([visuallyselected], [multiselected="true"]) .tab-background {
+  background: transparent !important;
+}
+
+.tabbrowser-tab:not([zen-essential]):not([visuallyselected]):hover .tab-background {
+  background: var(--zm-fill) !important;
+}
+
+/* Essentials: tonal tiles, like the Quick Settings toggles */
+.tabbrowser-tab[zen-essential="true"] .tab-background {
+  border-radius: var(--zm-radius-tile) !important;
+}
+
+.tabbrowser-tab[zen-essential="true"]:not([visuallyselected], [multiselected="true"]) .tab-background {
+  background: var(--zm-fill) !important;
+  box-shadow: inset 0 0 0 1px var(--zm-fill-edge) !important;
+}
+
+.tabbrowser-tab[zen-essential="true"]:not([visuallyselected]):hover .tab-background {
+  background: var(--zm-fill-hover) !important;
+}
+
+/* Selected (any kind): solid amber, like an "on" toggle */
+.tabbrowser-tab:is([visuallyselected], [multiselected="true"]) .tab-background {
+  background: var(--zm-accent) !important;
+}
+
+.tabbrowser-tab:is([visuallyselected], [multiselected="true"]):hover .tab-background {
+  background: var(--zm-accent-hover) !important;
+}
+
+.tabbrowser-tab[visuallyselected]:not([zen-essential]) .tab-label {
+  font-weight: 600 !important;
+}
+
+/* Selected Essential: keep Zen's look (a blurred favicon glow showing as a
+   coloured rim around an inner layer), but tint the inner layer with warm
+   Marble tones instead of grey. Hiding that layer exposed the whole glow. */
+.tabbrowser-tab[zen-essential="true"]:is([visuallyselected], [multiselected="true"]) .tab-background {
+  background: transparent !important;
+  --zen-essential-tab-selected-bg: var(--zm-essential-selected) !important;
+  --zen-essential-tab-selected-bg-hover: var(--zm-essential-selected-hover) !important;
+}
+
+/* Keyboard focus */
+.tabbrowser-tab:focus-visible .tab-background {
+  outline: 2px solid var(--zm-accent-bright) !important;
+  outline-offset: -2px !important;
+}
+
+/* Pinned extension buttons: round tonal buttons (like the screenshot / lock / power buttons) */
+#zen-overflow-extensions-list .unified-extensions-item-action-button,
+#zen-overflow-extensions-list .unified-extensions-item-action-button > .toolbarbutton-badge-stack {
+  outline: none !important;
+}
+
+#zen-overflow-extensions-list .unified-extensions-item-action-button {
+  background: var(--zm-fill) !important;
+  border: none !important;
+  border-radius: var(--zm-radius-pill) !important;
+  box-shadow: inset 0 0 0 1px var(--zm-fill-edge) !important;
+}
+
+#zen-overflow-extensions-list .unified-extensions-item-action-button:hover {
+  background: var(--zm-fill-hover) !important;
+}
+
+/* Sidebar top / bottom icon buttons (..., sidebar toggle, reload, +):
+   round tonal buttons on hover */
+:is(#zen-sidebar-top-buttons, #zen-sidebar-foot-buttons) toolbarbutton {
+  outline: none !important;
+}
+
+:is(#zen-sidebar-top-buttons, #zen-sidebar-foot-buttons) toolbarbutton > :is(.toolbarbutton-icon, .toolbarbutton-badge-stack) {
+  border-radius: var(--zm-radius-pill) !important;
+  outline: none !important;
+}
+
+:is(#zen-sidebar-top-buttons, #zen-sidebar-foot-buttons) toolbarbutton:not([disabled]):hover > :is(.toolbarbutton-icon, .toolbarbutton-badge-stack) {
+  background-color: var(--zm-fill-hover) !important;
+}
+
+/* Search bar: GNOME entry - tonal field, amber ring when focused */
+#urlbar .urlbar-background,
+#searchbar {
+  background: var(--zm-fill) !important;
+  border: none !important;
+  border-radius: var(--zm-radius-field) !important;
+  box-shadow: inset 0 0 0 1px var(--zm-fill-edge) !important;
+}
+
+#urlbar:not([breakout-extend]):hover .urlbar-background {
+  background: var(--zm-fill-hover) !important;
+}
+
+#urlbar:is([focused], [open], [popover-open], [breakout-extend]) .urlbar-background {
+  background: var(--zm-surface) !important;
+  box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--zm-accent-bright) 70%, transparent) !important;
+}
+
+#urlbar {
+  --urlbar-box-bgcolor: transparent !important;
+  --urlbar-box-focus-bgcolor: transparent !important;
+  --urlbar-box-hover-bgcolor: var(--zm-fill-hover) !important;
+  --urlbar-icon-border-radius: var(--zm-radius-pill) !important;
+}
+
+#urlbar-input,
+#urlbar-input-container,
+#searchbar input {
+  color: var(--zm-text) !important;
+}
+
+#urlbar-input::placeholder {
+  color: var(--zm-text-muted) !important;
+}
+
+#urlbar-input::selection {
+  background-color: var(--zm-accent) !important;
+  color: var(--zm-text) !important;
+}
+
+/* Translated-page language badge ("en") in the search bar: Firefox paints it
+   in the "attention" colour, which is near-white here. Use Marble amber. */
+#translations-button-locale,
+#translations-button:is(:hover, [open]) > #translations-button-locale {
+  background-color: var(--zm-accent) !important;
+  color: var(--zm-text) !important;
+  font-weight: 600 !important;
+}
+
+#translations-button[translationsactive] #translations-button-icon {
+  fill: var(--zm-accent-bright) !important;
+}
+
+/* Search results */
+.urlbarView-row:is(:hover, [selected], [aria-selected="true"]) > .urlbarView-row-inner {
+  background-color: var(--zm-fill-hover) !important;
+  border-radius: var(--zm-radius-item) !important;
+  color: var(--zm-text) !important;
+}
+
+.urlbarView-row[selected] > .urlbarView-row-inner {
+  background-color: var(--zm-accent) !important;
+}
+
+.urlbarView-url {
+  color: var(--zm-accent-bright) !important;
+}
+
+/* ==========================================================================
+   Library panel (Downloads / History / Spaces ...)
+   Zen gives it no background of its own, so with the transparent window it
+   showed the wallpaper. Same Marble surface as the sidebar.
+   ========================================================================== */
+zen-library {
+  --zen-library-pill-bg: var(--zm-fill) !important;
+  --zen-library-pill-hover-bg: var(--zm-fill-hover) !important;
+  --zen-library-radius: var(--zm-radius-item) !important;
+  color: var(--zm-text) !important;
+}
+
+zen-library #zen-library-panel {
+  background: var(--zm-surface-sidebar) !important;
+  border-inline: 1px solid var(--zm-edge) !important;
+}
+
+zen-library #zen-library-content {
+  background: color-mix(in srgb, var(--zm-surface-solid) 60%, transparent) !important;
+}
+
+/* Section tabs (Downloads, History, ...): tonal hover, amber when open */
+.zen-library-tab::before {
+  border-radius: var(--zm-radius-tile) !important;
+}
+
+.zen-library-tab:hover::before {
+  background: var(--zm-fill) !important;
+}
+
+.zen-library-tab[active]::before {
+  background: var(--zm-accent) !important;
+}
+
+/* Search box, filter and other pills */
+.zen-library-search-box,
+.zen-library-filter-button {
+  background: var(--zm-fill) !important;
+  box-shadow: inset 0 0 0 1px var(--zm-fill-edge) !important;
+}
+
+.zen-library-search-box:focus-within {
+  background: var(--zm-surface) !important;
+  box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--zm-accent-bright) 70%, transparent) !important;
+}
+
+.zen-library-filter-button:hover {
+  background: var(--zm-fill-hover) !important;
+}
+
+/* History / download rows */
+zen-library :is(.zen-library-search-results, .zen-library-spaces) :is(.zen-library-item, .zen-library-row, [role="listitem"], [role="option"]):hover {
+  background: var(--zm-fill) !important;
+  border-radius: var(--zm-radius-item) !important;
+}
+
+zen-library ::selection {
+  background: var(--zm-accent) !important;
+}
+
+/* ==========================================================================
+   Zen settings window (the small "General / Appearance / Tabs ..." window
+   Zen opens before the full Settings page). Its own --zen-settings-* colours
+   pointed at Marble, the system accent (purple) swapped for amber, and the
+   category icons swapped for this theme's icons.
+   ========================================================================== */
+@-moz-document url-prefix("chrome://browser/content/zen-components/windows/zen-settings-window") {
+  :root {
+    color-scheme: dark !important;
+
+    --zen-settings-background: var(--zm-page) !important;
+    --zen-settings-sidebar-background: var(--zm-sidebar-solid) !important;
+    --zen-settings-sidebar-acrylic-background: color-mix(in srgb, var(--zm-sidebar-solid) 92%, transparent) !important;
+    --zen-settings-main-mica-background: var(--zm-page) !important;
+    --zen-settings-sticky-background: var(--zm-page) !important;
+    --zen-settings-card-background: var(--zm-card) !important;
+    --zen-settings-hover-background: var(--zm-fill) !important;
+    --zen-settings-button-background: var(--zm-fill) !important;
+    --zen-settings-button-background-hover: var(--zm-fill-hover) !important;
+    --zen-settings-primary-background-hover: var(--zm-accent-hover) !important;
+    --zen-settings-separator-color: var(--zm-edge) !important;
+    --zen-settings-sidebar-border-color: var(--zm-edge) !important;
+    --zen-settings-text-color: var(--zm-text) !important;
+    --zen-settings-muted-color: var(--zm-text-muted) !important;
+    --zen-settings-subtitle-color: var(--zm-text-muted) !important;
+    --zen-settings-win-layer-border: var(--zm-edge) !important;
+    --zen-settings-win-card-background: var(--zm-card) !important;
+    --zen-settings-win-card-border: var(--zm-edge) !important;
+    --zen-settings-win-tile-background: var(--zm-fill) !important;
+    --zen-settings-win-tile-selected-background: var(--zm-accent) !important;
+    --zen-settings-dialog-backdrop: rgba(0, 0, 0, 0.5) !important;
+    --zen-settings-drop-before-shadow: inset 0 2px 0 var(--zm-accent-bright) !important;
+    --zen-settings-drop-after-shadow: inset 0 -2px 0 var(--zm-accent-bright) !important;
+    --zen-settings-art-key-face: linear-gradient(var(--zm-accent-light), var(--zm-accent-bright)) !important;
+    --zen-settings-art-key-edge: var(--zm-accent) !important;
+    --zen-settings-art-key-color: var(--zm-accent) !important;
+
+    /* Zen's own accent, which the toggles are based on */
+    --zen-primary-color: var(--zm-accent-bright) !important;
+    --zen-accent-button-background: var(--zm-accent-bright) !important;
+
+    /* toggles, focus rings, links (same tokens as the about: pages) */
+    --color-accent-primary: var(--zm-accent-bright) !important;
+    --color-accent-primary-hover: var(--zm-accent-bright-hover) !important;
+    --color-accent-primary-active: var(--zm-accent-bright-active) !important;
+    --focus-outline-color: var(--zm-accent-bright) !important;
+    --link-color: var(--zm-accent-bright) !important;
+    --button-background-color: var(--zm-fill) !important;
+    --button-background-color-hover: var(--zm-fill-hover) !important;
+    --button-text-color: var(--zm-text) !important;
+    --button-text-color-hover: var(--zm-text) !important;
+    --button-background-color-primary: var(--zm-accent) !important;
+    --button-background-color-primary-hover: var(--zm-accent-hover) !important;
+    --button-text-color-primary: var(--zm-text) !important;
+    --button-text-color-primary-hover: var(--zm-text) !important;
+    --input-background-color: var(--zm-fill) !important;
+    --input-text-color: var(--zm-text) !important;
+    --border-color-interactive: var(--zm-edge-strong) !important;
+  }
+
+  /* Selected category: amber-brown like the about: pages' side menu */
+  .zen-settings-category[aria-selected="true"] {
+    background: var(--zm-accent) !important;
+    color: var(--zm-text) !important;
+    box-shadow: inset 3px 0 0 var(--zm-accent-bright) !important;
+  }
+
+  .zen-settings-category,
+  .zen-settings-button,
+  .zen-settings-card {
+    border-radius: var(--zm-radius-item) !important;
+  }
+
+  .zen-settings-card {
+    border-radius: calc(var(--zm-radius-item) + 4px) !important;
+  }
+
+  /* Toggles: set the pressed colours on the toggle itself too */
+  moz-toggle {
+    --toggle-background-color-pressed: var(--zm-accent-bright) !important;
+    --toggle-background-color-pressed-hover: var(--zm-accent-bright-hover) !important;
+    --toggle-background-color-pressed-active: var(--zm-accent-bright-active) !important;
+    --toggle-dot-background-color-on-pressed: var(--zm-page) !important;
+  }
+
+  /* Selected toolbar-layout thumbnail (outline was the system accent) */
+  .zen-settings-layout-option[aria-checked="true"] > img {
+    outline-color: var(--zm-accent-bright) !important;
+  }
+
+  /* Main buttons used the system accent (purple) */
+  .zen-settings-button-primary {
+    background: var(--zm-accent) !important;
+    color: var(--zm-text) !important;
+  }
+
+  .zen-settings-button-primary:hover {
+    background: var(--zm-accent-hover) !important;
+  }
+
+  ::selection {
+    background: var(--zm-accent) !important;
+    color: var(--zm-text) !important;
+  }
+
+/* @icons-begin */
+  /* Category icons */
+  .zen-settings-category > img {
+    object-fit: contain !important;
+  }
+  .zen-settings-category[data-pane="general"] > img { content: url("icons/settings.png") !important; }
+  .zen-settings-category[data-pane="appearance"] > img { content: url("icons/palette.png") !important; }
+  .zen-settings-category[data-pane="tabs"] > img { content: url("icons/new-tab.png") !important; }
+  .zen-settings-category[data-pane="containers"] > img { content: url("icons/container.png") !important; }
+  .zen-settings-category[data-pane="links"] > img { content: url("icons/link.png") !important; }
+  .zen-settings-category[data-pane="search"] > img { content: url("icons/search.png") !important; }
+  .zen-settings-category[data-pane="language"] > img { content: url("icons/translate.png") !important; }
+  .zen-settings-category[data-pane="shortcuts"] > img { content: url("icons/keyboard.png") !important; }
+  .zen-settings-category[data-pane="advanced"] > img { content: url("icons/tune.png") !important; }
+  .zen-settings-category[data-action="open-privacy-settings"] > img { content: url("icons/lock.png") !important; }
+  .zen-settings-category[data-action="open-accessibility-settings"] > img { content: url("icons/accessibility.png") !important; }
+  .zen-settings-category[data-action="open-mods"] > img { content: url("icons/brush.png") !important; }
+  .zen-settings-category[data-action="open-more-settings"] > img { content: url("icons/more.png") !important; }
+  .zen-settings-category[data-action="open-donate"] > img { content: url("icons/heart.png") !important; }
+  .zen-settings-category[data-action="open-about"] > img { content: url("icons/info.png") !important; }
+
+  /* Dialog close button */
+  img[src$="/close.svg"] { content: url("icons/close.png") !important; }
+/* @icons-end */
+}
+
+/* The frame band around the web page lives in features/frame.chrome.css
+   (on by default; install.sh --no-frame leaves it out). */
+
+/* ==========================================================================
+   Menus and panels - styled like GNOME popovers
+   ========================================================================== */
+:root,
+menupopup,
+panel {
+  --arrowpanel-background: var(--zm-surface) !important;
+  --arrowpanel-color: var(--zm-text) !important;
+  --arrowpanel-border-color: var(--zm-edge) !important;
+  --arrowpanel-border-radius: var(--zm-radius-menu) !important;
+
+  --panel-background-color: var(--zm-surface) !important;
+  --panel-background: var(--zm-surface) !important;
+  --panel-color: var(--zm-text) !important;
+  --panel-border-color: var(--zm-edge) !important;
+  --panel-border-radius: var(--zm-radius-menu) !important;
+  --panel-separator-color: var(--zm-separator) !important;
+
+  --menu-background-color: var(--zm-surface) !important;
+  --menu-color: var(--zm-text) !important;
+  --menu-border-color: var(--zm-edge) !important;
+  --menuitem-hover-background-color: var(--zm-fill) !important;
+
+  --panel-item-hover-bgcolor: var(--zm-fill) !important;
+  --panel-item-active-bgcolor: var(--zm-fill-hover) !important;
+  --button-hover-bgcolor: var(--zm-fill) !important;
+  --button-active-bgcolor: var(--zm-fill-hover) !important;
+
+  /* Marble popovers: 8px padding, 12px items */
+  --arrowpanel-menuitem-border-radius: var(--zm-radius-item) !important;
+  --panel-menuitem-border-radius: var(--zm-radius-item) !important;
+  --uc-arrowpanel-menuitem-margin-inline: 8px !important;
+  --panel-padding-block: 8px !important;
+}
+
+menupopup,
+panel {
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  appearance: none !important;
+}
+
+menupopup::part(content),
+panel::part(content),
+.menupopup-arrowscrollbox {
+  color: var(--zm-text) !important;
+  background: var(--zm-surface) !important;
+  background-image: none !important;
+  border: 1px solid var(--zm-edge) !important;
+  border-radius: var(--zm-radius-menu) !important;
+}
+
+.menupopup-arrowscrollbox scrollbox,
+.arrowscrollbox-scrollbox,
+panelview,
+panelmultiview,
+.panel-viewstack,
+.panel-viewcontainer,
+.panel-subview-body,
+.panel-header,
+.panel-subview-footer,
+.panel-footer {
+  background: transparent !important;
+  background-image: none !important;
+  border-color: transparent;
+  box-shadow: none !important;
+}
+
+menupopup,
+panel,
+menupopup :is(menu, menuitem, menucaption, label, .menu-text, .menu-iconic-text),
+panel :is(label, description, .toolbarbutton-text) {
+  color: var(--zm-text) !important;
+}
+
+/* Shortcuts (Ctrl+T etc.) dimmed like GNOME secondary text */
+menupopup .menu-accel-container,
+menupopup .menu-accel,
+panel .subviewbutton[shortcut]::after {
+  color: var(--zm-text-muted) !important;
+}
+
+/* Menu items: rounded tonal hover with the Marble hairline */
+menupopup :is(menu, menuitem) {
+  border-radius: var(--zm-radius-item) !important;
+  padding-block: 6px !important;
+}
+
+menupopup :is(menu, menuitem):is([_moz-menuactive="true"], :hover):not([disabled="true"]) {
+  background-color: var(--zm-fill) !important;
+  box-shadow: inset 0 0 0 1px var(--zm-fill-edge) !important;
+  color: var(--zm-text) !important;
+}
+
+menupopup :is(menu, menuitem):not([disabled="true"]):active {
+  background-color: var(--zm-fill-hover) !important;
+}
+
+/* Open submenu parent stays highlighted */
+menupopup menu[open="true"] {
+  background-color: var(--zm-fill-hover) !important;
+}
+
+menupopup :is(menu, menuitem)[disabled="true"],
+menupopup :is(menu, menuitem)[disabled="true"] :is(label, .menu-text, .menu-iconic-text) {
+  color: var(--zm-text-disabled) !important;
+}
+
+/* Context menu: checked/radio items get the amber marker */
+menupopup menuitem:is([type="checkbox"], [type="radio"])[checked="true"] .menu-iconic-icon {
+  fill: var(--zm-accent-bright) !important;
+}
+
+/* Dividers (see the "new" theme: panel separators draw on an inner element) */
+menuseparator {
+  /* The line is drawn by menuseparator::before using --panel-separator-color;
+     a border here would add a second line */
+  border: none !important;
+  border-image: none !important;
+  --panel-separator-color: var(--zm-separator) !important;
+}
+
+panel toolbarseparator {
+  color: var(--zm-separator) !important;
+  border-color: transparent !important;
+  border-image: none !important;
+}
+
+/* App menu (3-dot) and other panel buttons */
+panel .subviewbutton,
+panel .panel-button {
+  border-radius: var(--zm-radius-item) !important;
+}
+
+panel :is(toolbarbutton, button, .subviewbutton, .panel-button):not([disabled]):hover {
+  background-color: var(--zm-fill) !important;
+  color: var(--zm-text) !important;
+}
+
+panel :is(toolbarbutton, button, .subviewbutton, .panel-button):not([disabled]):hover:active {
+  background-color: var(--zm-fill-hover) !important;
+}
+
+#appMenu-popup {
+  --uc-arrowpanel-menuitem-margin-block: 2px !important;
+}
+
+/* Zoom row: round buttons, amber-ish percentage */
+#appMenu-zoom-controls > .subviewbutton {
+  border-radius: var(--zm-radius-pill) !important;
+}
+
+#appMenu-zoomReset-button2 > .toolbarbutton-text {
+  color: var(--zm-text) !important;
+  font-weight: 600 !important;
+}
+
+/* Primary buttons inside panels (e.g. "Save" in bookmark panel) */
+panel button.primary,
+panel .panel-button.button-primary,
+panel button[default="true"] {
+  background-color: var(--zm-accent) !important;
+  color: var(--zm-text) !important;
+  border: none !important;
+  border-radius: var(--zm-radius-pill) !important;
+}
+
+panel button.primary:hover,
+panel .panel-button.button-primary:hover,
+panel button[default="true"]:hover {
+  background-color: var(--zm-accent-hover) !important;
+}
+
+/* Context-menu navigation row (back / forward / reload / bookmark): round icon buttons */
+#context-navigation > .menuitem-iconic {
+  border-radius: var(--zm-radius-pill) !important;
+}
+
+/* Hide the always-on underlined shortcut letters (Alt + letter still works) */
+label span.accesskey {
+  text-decoration: none !important; /* only affects HTML labels; menus draw theirs natively, see notes */
+}
+
+/* Extensions / site popup (the button in the search bar), the extensions
+   panel and the 3-dot app menu: solid instead of glass so they're easy to read */
+#zen-unified-site-data-panel,
+#unified-extensions-panel,
+#appMenu-popup {
+  --panel-background-color: var(--zm-surface-opaque) !important;
+  --panel-background: var(--zm-surface-opaque) !important;
+  --arrowpanel-background: var(--zm-surface-opaque) !important;
+}
+
+#zen-unified-site-data-panel::part(content),
+#unified-extensions-panel::part(content),
+#appMenu-popup::part(content) {
+  background: var(--zm-surface-opaque) !important;
+}
+
+/* Tooltips */
+tooltip {
+  color: var(--zm-text) !important;
+  background: var(--zm-surface-solid) !important;
+  border: 1px solid var(--zm-edge) !important;
+  border-radius: calc(var(--zm-radius-item) - 2px) !important;
+  padding: 6px 10px !important;
+  appearance: none !important;
+}
+
+/* Tab hover preview */
+#tab-preview-panel {
+  --panel-background: var(--zm-surface) !important;
+  --panel-background-color: var(--zm-surface) !important;
+  --panel-color: var(--zm-text) !important;
+}
+
+/* ==========================================================================
+   Website alert / prompt dialogs
+   ========================================================================== */
+.content-prompt-dialog > .dialogOverlay > .dialogBox {
+  background: var(--zm-surface-solid) !important;
+  outline: 1px solid var(--zm-edge) !important;
+  border-radius: calc(var(--zm-radius-menu) + 4px) !important;
+  overflow: hidden !important;
+}
+
+.content-prompt-dialog > .dialogOverlay[topmost="true"] {
+  background-color: var(--zm-backdrop) !important;
+}
+
+.content-prompt-dialog .dialogFrame {
+  background: transparent !important;
+  border: 0 !important;
+}
+
+/* ==========================================================================
+   Bookmarks toolbar (from current)
+   ========================================================================== */
+.bookmark-item[container="true"] .toolbarbutton-icon {
+  display: none !important;
+}
+
+.bookmark-item[container="true"] {
+  border-bottom: 2px solid var(--zm-accent-bright) !important;
+  border-bottom-right-radius: 0% !important;
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 60px 90%, 0 100%);
+}
+
+/* ==========================================================================
+   Clean context menu (from current)
+   ========================================================================== */
+#context-sendimage,
+#context-sendvideo,
+#context-inspect-a11y,
+#context-print-selection,
+#context-setDesktopBackground,
+#context-sep-setbackground,
+#context-savelinktopocket,
+#context-pocket {
+  display: none !important;
+}

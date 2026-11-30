@@ -1,0 +1,596 @@
+@import url("palette.css");
+
+/* ==========================================================================
+   Material / Marble theme - about: pages, new tab & home page
+   GNOME Marble-yellow-dark tones. The colours come from palette.css (shared
+   with userChrome.css); the see-through new tab page is the optional
+   transparent-newtab feature (install.sh --no-transparent-newtab turns it off).
+   ========================================================================== */
+
+/* ==========================================================================
+   about: pages (Settings, Add-ons, about:config, about:support, ...)
+   Firefox's in-page design tokens pointed at the Marble palette, plus the
+   theme's icons in the Settings / Add-ons side menus. The new tab page has
+   its own styling further down, which wins where they overlap.
+   ========================================================================== */
+@-moz-document url-prefix("about:"), url-prefix("chrome://browser/content/preferences"), url-prefix("chrome://mozapps/content/extensions") {
+  :root {
+    color-scheme: dark !important;
+
+    /* page + cards */
+    --background-color-canvas: var(--zm-page) !important;
+    --background-color-box: var(--zm-card) !important;
+    --background-color-box-info: var(--zm-card-hover) !important;
+    --background-color-list-item-hover: var(--zm-fill) !important;
+    --in-content-page-background: var(--zm-page) !important;
+    --in-content-box-background: var(--zm-card) !important;
+    --in-content-box-background-hover: var(--zm-card-hover) !important;
+    --in-content-box-border-color: var(--zm-edge) !important;
+    --card-background-color: var(--zm-card) !important;
+    --card-border-color: var(--zm-edge) !important;
+    --table-background-color: var(--zm-card) !important;
+    --table-row-background-color: var(--zm-card) !important;
+    --table-row-background-color-alternate: var(--zm-card-hover) !important;
+    --table-header-background-color: var(--zm-card-hover) !important;
+    --table-border-color: var(--zm-edge) !important;
+
+    /* text */
+    --text-color: var(--zm-text) !important;
+    --text-color-deemphasized: var(--zm-text-muted) !important;
+    --in-content-page-color: var(--zm-text) !important;
+    --in-content-text-color: var(--zm-text) !important;
+    --in-content-deemphasized-text: var(--zm-text-muted) !important;
+    --icon-color: var(--zm-text) !important;
+    --link-color: var(--zm-accent-bright) !important;
+    --link-color-hover: var(--zm-link-hover) !important;
+    --link-color-active: var(--zm-link-active) !important;
+    --link-color-visited: var(--zm-accent-bright) !important;
+
+    /* borders */
+    --border-color: var(--zm-edge) !important;
+    --border-color-deemphasized: var(--zm-edge) !important;
+    --border-color-interactive: var(--zm-edge-strong) !important;
+    --border-color-interactive-hover: var(--zm-edge-hover) !important;
+    --border-color-interactive-active: var(--zm-accent-bright) !important;
+    --border-color-selected: var(--zm-accent-bright) !important;
+
+    /* accent (was Zen purple) */
+    --color-accent-primary: var(--zm-accent-bright) !important;
+    --color-accent-primary-hover: var(--zm-accent-bright-hover) !important;
+    --color-accent-primary-active: var(--zm-accent-bright-active) !important;
+    --color-accent-primary-selected: var(--zm-accent-bright) !important;
+    --focus-outline-color: var(--zm-accent-bright) !important;
+    --in-content-focus-outline-color: var(--zm-accent-bright) !important;
+    --zen-primary-color: var(--zm-accent-bright) !important;
+    --zen-colors-primary: var(--zm-accent) !important;
+    --zen-colors-secondary: var(--zm-card) !important;
+    --zen-colors-tertiary: var(--zm-card-hover) !important;
+    --zen-colors-border: var(--zm-edge) !important;
+
+    /* buttons: tonal, primary = amber like an "on" toggle */
+    --button-background-color: var(--zm-fill) !important;
+    --button-background-color-hover: var(--zm-fill-hover) !important;
+    --button-background-color-active: var(--zm-fill-hover) !important;
+    --button-text-color: var(--zm-text) !important;
+    --button-text-color-hover: var(--zm-text) !important;
+    --button-text-color-active: var(--zm-text) !important;
+    --button-border-color: transparent !important;
+    --button-background-color-primary: var(--zm-accent) !important;
+    --button-background-color-primary-hover: var(--zm-accent-hover) !important;
+    --button-background-color-primary-active: var(--zm-accent-hover) !important;
+    --button-text-color-primary: var(--zm-text) !important;
+    --button-text-color-primary-hover: var(--zm-text) !important;
+    --button-text-color-primary-active: var(--zm-text) !important;
+    --button-border-color-primary: transparent !important;
+    --button-background-color-ghost-hover: var(--zm-fill) !important;
+    --button-background-color-ghost-active: var(--zm-fill-hover) !important;
+    --in-content-button-background: var(--zm-fill) !important;
+    --in-content-button-background-hover: var(--zm-fill-hover) !important;
+    --in-content-primary-button-background: var(--zm-accent) !important;
+    --in-content-primary-button-background-hover: var(--zm-accent-hover) !important;
+    --in-content-primary-button-text-color: var(--zm-text) !important;
+
+    /* inputs */
+    --input-background-color: var(--zm-fill) !important;
+    --input-text-color: var(--zm-text) !important;
+    --input-border-color: var(--zm-edge-strong) !important;
+
+    /* side menu (Settings / Add-ons) */
+    --page-nav-button-background-color-hover: var(--zm-fill) !important;
+    --page-nav-button-background-color-selected: var(--zm-accent) !important;
+    --page-nav-button-text-color-selected: var(--zm-text) !important;
+    --page-nav-button-indicator-background-color: var(--zm-accent-bright) !important;
+  }
+
+  html, body {
+    background-color: var(--zm-page) !important;
+    color: var(--zm-text) !important;
+  }
+
+  ::selection {
+    background-color: var(--zm-accent) !important;
+    color: var(--zm-text) !important;
+  }
+
+  /* Rounder cards, like the menus */
+  moz-card, .card, .info-box-container, .addon.card {
+    --card-border-radius: calc(var(--zm-radius-item) + 4px) !important;
+  }
+
+  /* Find in Settings / search boxes */
+  #searchInput, moz-input-search, .search-container input {
+    --input-border-color: var(--zm-edge-strong) !important;
+  }
+
+/* @icons-begin */
+  /* ---- Icons inside the pages ------------------------------------------
+     Settings is built from Firefox components whose icons are <img>s; match
+     them by their original file name, wherever they appear. */
+  img[src$="/open-in-new.svg"] { content: url("icons/open.png") !important; }
+  img[src$="/arrow-right.svg"] { content: url("icons/chevron-right.png") !important; }
+  img[src$="/chevron.svg"] { content: url("icons/chevron-right.png") !important; }
+  img[src$="/arrow-down.svg"] { content: url("icons/chevron-down.png") !important; }
+  img[src$="/arrow-down-12.svg"] { content: url("icons/chevron-down.png") !important; }
+  img[src$="/arrow-left.svg"] { content: url("icons/back.png") !important; }
+  img[src$="/bookmark.svg"] { content: url("icons/bookmark.png") !important; }
+  img[src$="/bookmark-hollow.svg"] { content: url("icons/bookmark.png") !important; }
+  img[src$="/history.svg"] { content: url("icons/history.png") !important; }
+  img[src$="/tabs.svg"] { content: url("icons/new-tab.png") !important; }
+  img[src$="/synced-tabs.svg"] { content: url("icons/new-tab.png") !important; }
+  img[src$="/login.svg"] { content: url("icons/password.png") !important; }
+  img[src$="/formfill-anchor.svg"] { content: url("icons/location.png") !important; }
+  img[src$="/personal-info-16.svg"] { content: url("icons/user.png") !important; }
+  img[src$="/payment-methods-16.svg"] { content: url("icons/card.png") !important; }
+  img[src$="/icon-credit-card-generic.svg"] { content: url("icons/card.png") !important; }
+  img[src$="/extension.svg"] { content: url("icons/extensions.png") !important; }
+  img[src$="/extensionGeneric.svg"] { content: url("icons/extensions.png") !important; }
+  img[src$="/settings.svg"] { content: url("icons/settings.png") !important; }
+  img[src$="/category-general.svg"] { content: url("icons/settings.png") !important; }
+  img[src$="/sync.svg"] { content: url("icons/reload.png") !important; }
+  img[src$="/category-sync.svg"] { content: url("icons/reload.png") !important; }
+  img[src$="/reload.svg"] { content: url("icons/reload.png") !important; }
+  img[src$="/arrow-counterclockwise-16.svg"] { content: url("icons/undo.png") !important; }
+  img[src$="/home.svg"] { content: url("icons/home.png") !important; }
+  img[src$="/globe.svg"] { content: url("icons/globe.png") !important; }
+  img[src$="/translations.svg"] { content: url("icons/translate.png") !important; }
+  img[src$="/help.svg"] { content: url("icons/help.png") !important; }
+  img[src$="/info.svg"] { content: url("icons/info.png") !important; }
+  img[src$="/info-filled.svg"] { content: url("icons/info.png") !important; }
+  img[src$="/warning.svg"] { content: url("icons/warning.png") !important; }
+  img[src$="/delete.svg"] { content: url("icons/delete.png") !important; }
+  img[src$="/plus.svg"] { content: url("icons/plus.png") !important; }
+  img[src$="/edit-outline.svg"] { content: url("icons/rename.png") !important; }
+  img[src$="/eye.svg"] { content: url("icons/eye.png") !important; }
+  img[src$="/window.svg"] { content: url("icons/new-window.png") !important; }
+  img[src$="/window-firefox.svg"] { content: url("icons/new-window.png") !important; }
+  img[src$="/customize.svg"] { content: url("icons/palette.png") !important; }
+  img[src$="/camera.svg"] { content: url("icons/screenshot.png") !important; }
+  img[src$="/microphone.svg"] { content: url("icons/mic.png") !important; }
+  img[src$="/speaker.svg"] { content: url("icons/volume.png") !important; }
+  img[src$="/geo.svg"] { content: url("icons/location.png") !important; }
+  img[src$="/desktop-notification.svg"] { content: url("icons/bell.png") !important; }
+  img[src$="/device-phone.svg"] { content: url("icons/mobile.png") !important; }
+  img[src$="/device-desktop.svg"] { content: url("icons/devices.png") !important; }
+  img[src$="/security.svg"] { content: url("icons/shield.png") !important; }
+  img[src$="/shield-check.svg"] { content: url("icons/shield.png") !important; }
+  img[src$="/tracking-protection.svg"] { content: url("icons/shield.png") !important; }
+  img[src$="/category-privacy-security.svg"] { content: url("icons/lock.png") !important; }
+  img[src$="/link.svg"] { content: url("icons/link.png") !important; }
+  img[src$="/search-textbox.svg"] { content: url("icons/search.png") !important; }
+  img[src$="/category-search.svg"] { content: url("icons/search.png") !important; }
+  img[src$="/downloads.svg"] { content: url("icons/download.png") !important; }
+  img[src$="/import.svg"] { content: url("icons/download.png") !important; }
+  img[src$="/check.svg"] { content: url("icons/check.png") !important; }
+  img[src$="/check-filled.svg"] { content: url("icons/check.png") !important; }
+  img[src$="/highlights.svg"] { content: url("icons/magic.png") !important; }
+  img[src$="/labs-16.svg"] { content: url("icons/beaker.png") !important; }
+  img[src$="/permissions.svg"] { content: url("icons/tune.png") !important; }
+  img[src$="/autoplay-media.svg"] { content: url("icons/play.png") !important; }
+  img[src$="/move-16.svg"] { content: url("icons/move.png") !important; }
+  img[src$="/menu.svg"] { content: url("icons/list.png") !important; }
+  img[src$="/cursor-arrow.svg"] { content: url("icons/new-tab.png") !important; }
+  img[src$="/category-accessibility.svg"] { content: url("icons/accessibility.png") !important; }
+  img[src$="/quickactions.svg"] { content: url("icons/keyboard.png") !important; }
+  img[src$="/category-themes.svg"] { content: url("icons/brush.png") !important; }
+
+  /* "Data synced across devices" list */
+  .sync-engine-bookmarks :is(.checkbox-icon, .sync-engine-image), .sync-engine-bookmarks.sync-engine-image { list-style-image: url("icons/bookmark.png") !important; }
+  .sync-engine-history :is(.checkbox-icon, .sync-engine-image), .sync-engine-history.sync-engine-image { list-style-image: url("icons/history.png") !important; }
+  .sync-engine-tabs :is(.checkbox-icon, .sync-engine-image), .sync-engine-tabs.sync-engine-image { list-style-image: url("icons/new-tab.png") !important; }
+  .sync-engine-passwords :is(.checkbox-icon, .sync-engine-image), .sync-engine-passwords.sync-engine-image { list-style-image: url("icons/password.png") !important; }
+  .sync-engine-addons :is(.checkbox-icon, .sync-engine-image), .sync-engine-addons.sync-engine-image { list-style-image: url("icons/extensions.png") !important; }
+  .sync-engine-prefs :is(.checkbox-icon, .sync-engine-image), .sync-engine-prefs.sync-engine-image { list-style-image: url("icons/settings.png") !important; }
+  .sync-engine-addresses :is(.checkbox-icon, .sync-engine-image), .sync-engine-addresses.sync-engine-image { list-style-image: url("icons/location.png") !important; }
+  .sync-engine-creditcards :is(.checkbox-icon, .sync-engine-image), .sync-engine-creditcards.sync-engine-image { list-style-image: url("icons/card.png") !important; }
+  .sync-engine-workspaces :is(.checkbox-icon, .sync-engine-image), .sync-engine-workspaces.sync-engine-image { list-style-image: url("icons/spaces.png") !important; }
+/* @icons-end */
+
+  /* ---- Zen Mods page buttons --------------------------------------------- */
+  :is(.zenThemeMarketplaceItemUninstallButton, #zenThemeMarketplaceImport,
+      #zenThemeMarketplaceExport, #zenThemeMarketplaceCheckForUpdates,
+      .zenThemeMarketplaceItemHomepageButton, .zenThemeMarketplaceItemConfigureButton) {
+    appearance: none !important;
+    background-color: var(--zm-fill) !important;
+    color: var(--zm-text) !important;
+    border: none !important;
+    border-radius: var(--zm-radius-item) !important;
+    box-shadow: inset 0 0 0 1px var(--zm-fill-edge) !important;
+  }
+
+  :is(.zenThemeMarketplaceItemUninstallButton, #zenThemeMarketplaceImport,
+      #zenThemeMarketplaceExport, #zenThemeMarketplaceCheckForUpdates,
+      .zenThemeMarketplaceItemHomepageButton, .zenThemeMarketplaceItemConfigureButton):hover {
+    background-color: var(--zm-fill-hover) !important;
+  }
+
+/* @icons-begin */
+  .zenThemeMarketplaceItemHomepageButton,
+  .zenThemeMarketplaceItemConfigureButton {
+    background-repeat: no-repeat !important;
+    background-position: center !important;
+    background-size: 18px !important;
+    -moz-context-properties: none !important;
+  }
+  .zenThemeMarketplaceItemHomepageButton { background-image: url("icons/home.png") !important; }
+  .zenThemeMarketplaceItemConfigureButton { background-image: url("icons/settings.png") !important; }
+/* @icons-end */
+
+  .zenThemeMarketplaceItem {
+    background-color: var(--zm-card) !important;
+    border-color: var(--zm-edge) !important;
+    border-radius: calc(var(--zm-radius-item) + 4px) !important;
+  }
+
+  /* ---- about:support / about:* tables ------------------------------------ */
+  th {
+    color: var(--zm-text-muted) !important;
+    background-color: var(--zm-card-hover) !important;
+  }
+
+  td {
+    color: var(--zm-text) !important;
+  }
+
+  table, th, td {
+    border-color: var(--zm-edge) !important;
+  }
+
+/* @icons-begin */
+  /* ---- Theme icons in the Settings and Add-ons side menus ----------------
+     The icon lives inside the button, so each button hands its icon down as
+     a variable; buttons without one keep their original icon. */
+  /* (img.page-nav-icon + coming later beats the file-name rules above) */
+  img.page-nav-icon {
+    content: var(--zm-nav-icon) !important;
+  }
+
+  moz-page-nav-button[iconsrc*="trophy"] { --zm-nav-icon: url("icons/trophy.png"); }
+  moz-page-nav-button[iconsrc*="category-extensions"] { --zm-nav-icon: url("icons/extensions.png"); }
+  moz-page-nav-button[iconsrc*="category-themes"] { --zm-nav-icon: url("icons/palette.png"); }
+  moz-page-nav-button[iconsrc*="category-plugins"] { --zm-nav-icon: url("icons/extensions.png"); }
+  moz-page-nav-button[iconsrc*="category-dictionaries"] { --zm-nav-icon: url("icons/reader.png"); }
+  moz-page-nav-button[iconsrc*="category-languages"] { --zm-nav-icon: url("icons/translate.png"); }
+  moz-page-nav-button[iconsrc*="category-sitepermission"] { --zm-nav-icon: url("icons/shield.png"); }
+  moz-page-nav-button[iconsrc*="highlights"] { --zm-nav-icon: url("icons/magic.png"); }
+  moz-page-nav-button[iconsrc*="category-available"] { --zm-nav-icon: url("icons/download.png"); }
+  moz-page-nav-button[iconsrc*="category-recent"] { --zm-nav-icon: url("icons/history.png"); }
+  moz-page-nav-button[iconsrc*="icons/help.svg"] { --zm-nav-icon: url("icons/help.png"); }
+  moz-page-nav-button#category-general { --zm-nav-icon: url("icons/settings.png"); }
+  moz-page-nav-button#category-zen-looks { --zm-nav-icon: url("icons/palette.png"); }
+  moz-page-nav-button#category-zen-tabs-management { --zm-nav-icon: url("icons/new-window.png"); }
+  moz-page-nav-button#category-zen-CKS { --zm-nav-icon: url("icons/keyboard.png"); }
+  moz-page-nav-button#category-zen-marketplace { --zm-nav-icon: url("icons/brush.png"); }
+  moz-page-nav-button#category-sync { --zm-nav-icon: url("icons/user.png"); }
+  moz-page-nav-button#category-home { --zm-nav-icon: url("icons/home.png"); }
+  moz-page-nav-button#category-search { --zm-nav-icon: url("icons/search.png"); }
+  moz-page-nav-button#category-privacy { --zm-nav-icon: url("icons/lock.png"); }
+  moz-page-nav-button#category-passwords-autofill { --zm-nav-icon: url("icons/password.png"); }
+  moz-page-nav-button#category-appearance { --zm-nav-icon: url("icons/eye.png"); }
+  moz-page-nav-button#category-downloads { --zm-nav-icon: url("icons/download.png"); }
+  moz-page-nav-button#category-tabs-browsing { --zm-nav-icon: url("icons/new-tab.png"); }
+  moz-page-nav-button#category-accessibility { --zm-nav-icon: url("icons/accessibility.png"); }
+  moz-page-nav-button#category-languages { --zm-nav-icon: url("icons/translate.png"); }
+  moz-page-nav-button#category-ai-features { --zm-nav-icon: url("icons/magic.png"); }
+  moz-page-nav-button#category-permissions-data { --zm-nav-icon: url("icons/tune.png"); }
+  moz-page-nav-button#category-experimental { --zm-nav-icon: url("icons/beaker.png"); }
+  moz-page-nav-button#category-about-firefox { --zm-nav-icon: url("icons/info.png"); }
+  moz-page-nav-button#category-more-from-mozilla { --zm-nav-icon: url("icons/heart.png"); }
+  moz-page-nav-button#addonsButton { --zm-nav-icon: url("icons/extensions.png"); }
+  moz-page-nav-button#helpButton { --zm-nav-icon: url("icons/help.png"); }
+  moz-page-nav-button#preferencesButton { --zm-nav-icon: url("icons/settings.png"); }
+/* @icons-end */
+}
+
+@-moz-document url-prefix("about:newtab"), url-prefix("about:home") {
+  :root {
+    color-scheme: dark !important;
+
+    --newtab-background-color: var(--zm-page) !important;
+    --newtab-background-color-secondary: transparent !important;
+    --newtab-text-primary-color: var(--zm-text) !important;
+    --newtab-text-secondary-color: var(--zm-text-muted) !important;
+    --newtab-element-hover-color: var(--zm-fill) !important;
+    --newtab-element-active-color: var(--zm-fill-hover) !important;
+    --newtab-primary-action-background: var(--zm-accent) !important;
+    --newtab-primary-action-background-dimmed: var(--zm-fill) !important;
+    --newtab-button-background: var(--zm-fill) !important;
+    --newtab-button-hover-background: var(--zm-fill-hover) !important;
+    --newtab-button-focus-background: var(--zm-fill-hover) !important;
+    --newtab-button-active-background: var(--zm-accent) !important;
+    --newtab-focus-border: var(--zm-accent-bright) !important;
+    --newtab-focus-outline: color-mix(in srgb, var(--zm-accent-bright) 35%, transparent) !important;
+    --focus-outline-color: var(--zm-accent-bright) !important;
+    --focus-outline: 2px solid var(--zm-accent-bright) !important;
+    background: var(--zm-page) !important;
+  }
+
+  /* Solid page; features/transparent-newtab.content.css makes it see-through
+     so the wallpaper shows */
+  html,
+  body {
+    background: var(--zm-page) !important;
+    background-image: none !important;
+  }
+
+  #root,
+  .outer-wrapper,
+  .main-section,
+  .body-wrapper,
+  main,
+  .wallpaper,
+  .wallpaper-container,
+  #wallpaper,
+  .wallpaper-preview {
+    background: transparent !important;
+    background-image: none !important;
+  }
+
+  /* Search box: GNOME entry, pill-ish, tonal */
+  .search-wrapper content-search-handoff-ui {
+    --border-radius-medium: calc(var(--zm-radius-field) + 5px) !important;
+    --newtab-background-color-secondary: var(--zm-surface) !important;
+    --newtab-border-color: transparent !important;
+    --newtab-textbox-focus-color: var(--zm-accent-bright) !important;
+    --newtab-textbox-focus-boxshadow: inset 0 0 0 1.5px var(--zm-accent-bright) !important;
+  }
+
+  .search-wrapper .search-inner-wrapper {
+    border-radius: calc(var(--zm-radius-field) + 5px) !important;
+  }
+
+  .search-wrapper input,
+  .search-wrapper .search-handoff-button {
+    background-color: var(--zm-surface) !important;
+    border: none !important;
+    border-radius: calc(var(--zm-radius-field) + 5px) !important;
+    box-shadow: inset 0 0 0 1px var(--zm-edge) !important;
+    color: var(--zm-text) !important;
+    outline: none !important;
+  }
+
+  .search-wrapper input:focus,
+  .search-wrapper .search-handoff-button:focus,
+  .search-wrapper .search-handoff-button:hover,
+  .search-wrapper.fake-focus .search-handoff-button {
+    background-color: var(--zm-surface) !important;
+    box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--zm-accent-bright) 70%, transparent) !important;
+  }
+
+  .search-wrapper input::placeholder,
+  .search-wrapper .fake-textbox {
+    color: var(--zm-text-muted) !important;
+  }
+
+  /* Search suggestions dropdown: GNOME popover */
+  .contentSearchSuggestionTable {
+    color: var(--zm-text) !important;
+    background: var(--zm-surface-solid) !important;
+    border: 1px solid var(--zm-edge) !important;
+    border-radius: var(--zm-radius-menu) !important;
+    padding: 6px !important;
+    overflow: hidden !important;
+  }
+
+  .contentSearchSuggestionTable :is(.contentSearchHeader, .contentSearchOneOffsTable, .contentSearchSuggestionsList) {
+    color: var(--zm-text) !important;
+    background: transparent !important;
+    border-color: var(--zm-separator) !important;
+  }
+
+  .contentSearchSuggestionTable :is(.contentSearchSuggestionRow, .contentSearchOneOffItem, .contentSearchSettingsButton) {
+    color: var(--zm-text) !important;
+    border-radius: var(--zm-radius-item) !important;
+  }
+
+  .contentSearchSuggestionTable :is(.contentSearchSuggestionRow, .contentSearchOneOffItem):is(.selected, :hover),
+  .contentSearchSuggestionTable .contentSearchSettingsButton:hover {
+    background: var(--zm-fill-hover) !important;
+    color: var(--zm-text) !important;
+  }
+
+  /* Shortcut tiles: tonal, no borders */
+  .top-site-outer .tile,
+  .card-outer,
+  .weather-card {
+    background-color: var(--zm-fill) !important;
+    border: none !important;
+    border-radius: var(--zm-radius-tile) !important;
+    box-shadow: inset 0 0 0 1px var(--zm-fill-edge) !important;
+    color: var(--zm-text) !important;
+  }
+
+  .top-site-outer:hover .tile,
+  .card-outer:hover {
+    background-color: var(--zm-fill-hover) !important;
+  }
+
+  .top-site-outer .title,
+  .top-site-outer .title span {
+    color: var(--zm-text) !important;
+  }
+
+  /* "..." button on tiles: round tonal */
+  .top-site-outer .context-menu-button {
+    color: var(--zm-text) !important;
+    background-color: var(--zm-surface-solid) !important;
+    border: none !important;
+    border-radius: var(--zm-radius-pill) !important;
+    box-shadow: inset 0 0 0 1px var(--zm-edge) !important;
+  }
+
+  .top-site-outer .context-menu-button:is(:hover, :active, [aria-expanded="true"]) {
+    background-color: var(--zm-accent) !important;
+  }
+
+  /* Customize (pencil) button: Firefox draws it as a "primary" button that
+     paints purple inside its own shadow parts, so style those parts. The
+     theme's pencil (the pack's rename icon) is embedded as data by build.py so it
+     loads on the new tab page. */
+  .personalize-button,
+  .open-customization-button {
+    --button-background-color-primary: var(--zm-surface) !important;
+    --button-background-color-primary-hover: var(--zm-surface-solid) !important;
+    --button-background-color-primary-active: var(--zm-accent) !important;
+    --button-text-color-primary: var(--zm-text) !important;
+    /* every state, or hover falls back to Firefox's dark text */
+    --button-text-color-primary-hover: var(--zm-text) !important;
+    --button-text-color-primary-active: var(--zm-text) !important;
+    --button-text-color-primary-selected: var(--zm-text) !important;
+    --button-text-color: var(--zm-text) !important;
+    --button-text-color-hover: var(--zm-text) !important;
+    --button-text-color-active: var(--zm-text) !important;
+    --button-text-color-selected: var(--zm-text) !important;
+    --button-border-color-primary-hover: transparent !important;
+    --button-border-color-primary-active: transparent !important;
+    --button-border-color-primary: transparent !important;
+    --button-background-color: var(--zm-surface) !important;
+    --button-background-color-hover: var(--zm-surface-solid) !important;
+    --button-border-radius: var(--zm-radius-tile) !important;
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+  }
+
+  .open-customization-button::part(button),
+  .personalize-button {
+    background-color: var(--zm-surface) !important;
+    border: none !important;
+    border-radius: var(--zm-radius-tile) !important;
+    box-shadow: inset 0 0 0 1px var(--zm-edge) !important;
+  }
+
+  .open-customization-button:hover::part(button),
+  .personalize-button:hover {
+    background-color: var(--zm-surface-solid) !important;
+    box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--zm-accent-bright) 60%, transparent) !important;
+  }
+
+  .open-customization-button:is(:active, [aria-expanded="true"])::part(button),
+  .personalize-button:active {
+    background-color: var(--zm-accent) !important;
+  }
+
+  /* label and pencil stay cream in every state */
+  .open-customization-button::part(button),
+  .open-customization-button:is(:hover, :active, :focus-within, [aria-expanded="true"])::part(button),
+  .open-customization-button::part(moz-button-label) {
+    color: var(--zm-text) !important;
+  }
+
+  .open-customization-button:is(:hover, :active, :focus-within)::part(icon) {
+    opacity: 1 !important;
+    filter: none !important;
+  }
+
+/* @icons-begin */
+  .personalize-button,
+  .open-customization-button {
+    --zm-pencil: url("{{PENCIL_DATA_URI}}");
+  }
+
+  .open-customization-button::part(icon),
+  .personalize-button > div > img {
+    content: var(--zm-pencil) !important;
+    fill: none !important;
+  }
+/* @icons-end */
+
+  /* Tile right-click menu */
+  panel-list {
+    color-scheme: dark !important;
+    --panel-list-background-color: var(--zm-surface-solid) !important;
+    --panel-list-text-color: var(--zm-text) !important;
+    --panel-list-border-color: var(--zm-edge) !important;
+    --panel-list-border-radius: var(--zm-radius-menu) !important;
+    --button-background-color-menu-hover: var(--zm-fill) !important;
+    --button-text-color-menu-hover: var(--zm-text) !important;
+    --button-background-color-menu-active: var(--zm-fill-hover) !important;
+    --button-text-color-menu-active: var(--zm-text) !important;
+    --panel-separator-color: var(--zm-separator) !important;
+  }
+
+  /* Add / edit shortcut dialog */
+  .modalOverlayOuter:has(.topsite-form) {
+    background: var(--zm-backdrop) !important;
+    background-image: none !important;
+  }
+
+  .edit-topsites .modal,
+  .modal:has(.topsite-form) {
+    color-scheme: dark !important;
+    color: var(--zm-text) !important;
+    background: var(--zm-surface-solid) !important;
+    border: 1px solid var(--zm-edge) !important;
+    border-radius: calc(var(--zm-radius-menu) + 4px) !important;
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45) !important;
+  }
+
+  .topsite-form {
+    color: var(--zm-text) !important;
+    --link-color: var(--zm-accent-bright) !important;
+    --link-color-hover: var(--zm-link-hover) !important;
+  }
+
+  .topsite-form :is(.section-title, label, .form-input-container, .topsite-form-footer) {
+    color: var(--zm-text) !important;
+  }
+
+  .topsite-form input:not([type="checkbox"]) {
+    color: var(--zm-text) !important;
+    background: var(--zm-fill) !important;
+    border: none !important;
+    border-radius: var(--zm-radius-field) !important;
+    box-shadow: inset 0 0 0 1px var(--zm-fill-edge) !important;
+    caret-color: var(--zm-accent-bright) !important;
+    outline: none !important;
+  }
+
+  .topsite-form input:not([type="checkbox"]):focus {
+    background: var(--zm-fill-hover) !important;
+    box-shadow: inset 0 0 0 1.5px var(--zm-accent-bright) !important;
+  }
+
+  .topsite-form input:not([type="checkbox"])::placeholder {
+    color: var(--zm-text-muted) !important;
+  }
+
+  .topsite-form moz-button {
+    --button-background-color: var(--zm-fill) !important;
+    --button-background-color-hover: var(--zm-fill-hover) !important;
+    --button-background-color-active: var(--zm-fill-hover) !important;
+    --button-text-color: var(--zm-text) !important;
+    --button-text-color-hover: var(--zm-text) !important;
+    --button-border-color: transparent !important;
+    --button-border-color-hover: transparent !important;
+    --button-border-radius: var(--zm-radius-pill) !important;
+    --focus-outline-color: var(--zm-accent-bright) !important;
+  }
+
+  .topsite-form moz-button[type="primary"] {
+    --button-background-color: var(--zm-accent) !important;
+    --button-background-color-hover: var(--zm-accent-hover) !important;
+    --button-background-color-active: var(--zm-accent-hover) !important;
+    --button-text-color: var(--zm-text) !important;
+    --button-text-color-hover: var(--zm-text) !important;
+  }
+}

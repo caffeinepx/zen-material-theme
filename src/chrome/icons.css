@@ -1,0 +1,1072 @@
+/* ==========================================================================
+   Icons for the Material theme
+   Every icon is a PNG in the icons/ folder next to this file, copied from the
+   chosen icon pack and tinted to --zm-icon (see icons/README.md). All packs
+   use the same file names, so this mapping works for each. To change one,
+   replace its PNG. A missing file just shows as an empty space.
+   This file is generated; the mapping lives in one place per item below.
+   ========================================================================== */
+
+/* ---- Right-click menus: switch on the icon slot ------------------------- */
+/* Every plain item in these menus (and their submenus) gets an icon-sized
+   slot, so text lines up whether or not the item has an icon. Items that
+   bring their own icon (extensions, containers) and checkboxes are left
+   alone. Specificity is kept at zero (:where) so the per-item rules win. */
+:where(#contentAreaContextMenu, #tabContextMenu, #toolbar-context-menu, #zenFolderActions, #zenWorkspaceMoreActions, #zenSiteDataActions, #downloadsContextMenu, #zenBoostContextMenu) :where(menuitem, menu):not(.menuitem-iconic, .menu-iconic, [image], [type="checkbox"], [type="radio"], [checked]) > .menu-icon {
+  display: revert !important;
+  visibility: hidden !important;
+  appearance: none !important;
+  width: var(--zm-icon-size) !important;
+  height: var(--zm-icon-size) !important;
+  margin-inline-end: 10px !important;
+  object-fit: contain !important;
+}
+
+/* Items that have an icon below */
+#context-back > .menu-icon,
+#context-forward > .menu-icon,
+#context-reload > .menu-icon,
+#context-stop > .menu-icon,
+#context-bookmarkpage > .menu-icon,
+#context-openlinkintab > .menu-icon,
+#context-openlink > .menu-icon,
+#context-openlinkprivate > .menu-icon,
+#context-openlinkinsplitview > .menu-icon,
+#context-openlinkinusercontext-menu > .menu-icon,
+#context-bookmarklink > .menu-icon,
+#context-savelink > .menu-icon,
+#context-copylink > .menu-icon,
+#context-stripOnShareLink > .menu-icon,
+#context-copyemail > .menu-icon,
+#context-copyphone > .menu-icon,
+#context-sendlinktodevice > .menu-icon,
+#context-sendpagetodevice > .menu-icon,
+#context-media-play > .menu-icon,
+#context-media-pause > .menu-icon,
+#context-media-mute > .menu-icon,
+#context-media-unmute > .menu-icon,
+#context-media-loop > .menu-icon,
+#context-video-pictureinpicture > .menu-icon,
+#context-video-fullscreen > .menu-icon,
+#context-viewvideo > .menu-icon,
+#context-savevideo > .menu-icon,
+#context-saveaudio > .menu-icon,
+#context-video-saveimage > .menu-icon,
+#context-copyvideourl > .menu-icon,
+#context-copyaudiourl > .menu-icon,
+#context-reloadimage > .menu-icon,
+#context-viewimage > .menu-icon,
+#context-saveimage > .menu-icon,
+#context-copyimage-contents > .menu-icon,
+#context-copyimage > .menu-icon,
+#context-imagetext > .menu-icon,
+#context-viewimageinfo > .menu-icon,
+#context-savepage > .menu-icon,
+#context-undo > .menu-icon,
+#context-redo > .menu-icon,
+#context-cut > .menu-icon,
+#context-copy > .menu-icon,
+#context-paste > .menu-icon,
+#context-paste-no-formatting > .menu-icon,
+#context-delete > .menu-icon,
+#context-selectall > .menu-icon,
+#context-take-screenshot > .menu-icon,
+#context-searchselect > .menu-icon,
+#context-searchselect-private > .menu-icon,
+#context-translate-selection > .menu-icon,
+#context-print-selection > .menu-icon,
+#context-viewsource > .menu-icon,
+#context-viewpartialsource-selection > .menu-icon,
+#context-inspect > .menu-icon,
+#manage-saved-logins > .menu-icon,
+#fill-login > .menu-icon,
+#context-use-mini-window > .menu-icon,
+#context_openANewTab > .menu-icon,
+#context_reloadTab > .menu-icon,
+#context_reloadSelectedTabs > .menu-icon,
+#context_playTab > .menu-icon,
+#context_playSelectedTabs > .menu-icon,
+#context_toggleMuteTab > .menu-icon,
+#context_toggleMuteSelectedTabs > .menu-icon,
+#context_pinTab > .menu-icon,
+#context_pinSelectedTabs > .menu-icon,
+#context_unpinTab > .menu-icon,
+#context_unpinSelectedTabs > .menu-icon,
+#context_unloadTab > .menu-icon,
+#context_duplicateTab > .menu-icon,
+#context_duplicateTabs > .menu-icon,
+#context_bookmarkTab > .menu-icon,
+#context_bookmarkSelectedTabs > .menu-icon,
+#context_moveTabOptions > .menu-icon,
+#context_openTabInWindow > .menu-icon,
+#context_reopenInContainer > .menu-icon,
+#context_selectAllTabs > .menu-icon,
+#context_shareSelectedTabs > .menu-icon,
+#context_sendTabToDevice > .menu-icon,
+#context_closeTab > .menu-icon,
+#context_closeDuplicateTabs > .menu-icon,
+#context_closeTabOptions > .menu-icon,
+#context_undoCloseTab > .menu-icon,
+#context_moveTabToNewGroup > .menu-icon,
+#context_moveTabToGroup > .menu-icon,
+#context_zenMoveToFolder > .menu-icon,
+#context_zenSplitTabs > .menu-icon,
+#context_zen-add-essential > .menu-icon,
+#context_zen-remove-essential > .menu-icon,
+#context_zen-edit-tab-title > .menu-icon,
+#context_zen-edit-tab-icon > .menu-icon,
+#context_zen-reset-pinned-tab > .menu-icon,
+#context_zen-replace-pinned-url-with-current > .menu-icon,
+#context_zen-edit-pinned-url > .menu-icon,
+#toolbar-context-openANewTab > .menu-icon,
+#toolbar-context-reloadSelectedTab > .menu-icon,
+#toolbar-context-reloadSelectedTabs > .menu-icon,
+#toolbar-context-bookmarkSelectedTab > .menu-icon,
+#toolbar-context-bookmarkSelectedTabs > .menu-icon,
+#toolbar-context-selectAllTabs > .menu-icon,
+#toolbar-context-undoCloseTab > .menu-icon,
+#zen-context-menu-compact-mode > .menu-icon,
+#zen-context-menu-new-folder > .menu-icon,
+#zen-context-menu-new-folder-toolbar > .menu-icon,
+menuitem[data-l10n-id="zen-toolbar-context-new-folder"] > .menu-icon,
+menuitem[command="cmd_zenOpenFolderCreation"] > .menu-icon,
+:is(menu, menuitem)[data-l10n-id="zen-panel-ui-live-folder-create"] > .menu-icon,
+menuitem[command="cmd_zenOpenZenThemePicker"] > .menu-icon,
+menuitem[data-l10n-id="zen-workspaces-change-theme"] > .menu-icon,
+:is(menu, menuitem)[data-l10n-id="zen-workspaces-panel-context-default-profile"] > .menu-icon,
+#toolbar-context-customize-sidebar > .menu-icon,
+#toolbar-context-toggle-vertical-tabs > .menu-icon,
+#context_moveToStart > .menu-icon,
+#context_moveToEnd > .menu-icon,
+#context_openTabInMiniWindow > .menu-icon,
+#context_closeTabsToTheStart > .menu-icon,
+#context_closeTabsToTheEnd > .menu-icon,
+#context_closeOtherTabs > .menu-icon,
+#context_moveTabToGroupNewGroup > .menu-icon,
+#context_moveTabToSavedGroup > .menu-icon,
+#context_ungroupTab > .menu-icon,
+#context_moveTabToSplitView > .menu-icon,
+#context_separateSplitView > .menu-icon,
+#context_reverseSplitView > .menu-icon,
+#context_addNote > .menu-icon,
+#context_editNote > .menu-icon,
+#context-media-playbackrate > .menu-icon,
+#frame > .menu-icon,
+#context-showonlythisframe > .menu-icon,
+#context-openframeintab > .menu-icon,
+#context-openframe > .menu-icon,
+#context-reloadframe > .menu-icon,
+#context-bookmarkframe > .menu-icon,
+#context-saveframe > .menu-icon,
+#context-printframe > .menu-icon,
+#context-viewframesource > .menu-icon,
+#context-viewframeinfo > .menu-icon,
+#context_zenEditWorkspace > .menu-icon,
+#context_zenEditWorkspaceIcon > .menu-icon,
+#context_zenManageWorkspaces > .menu-icon,
+#context_zenUnloadWorkspace > .menu-icon,
+#context_zenUnloadAllOtherWorkspace > .menu-icon,
+#context_zenDeleteWorkspace > .menu-icon,
+#context_zenChangeWorkspaceTheme > .menu-icon,
+#context_zenShareWorkspace > .menu-icon,
+#context_zenFolderRename > .menu-icon,
+#context_zenFolderChangeIcon > .menu-icon,
+#context_zenFolderNewSubfolder > .menu-icon,
+#context_zenFolderToSpace > .menu-icon,
+#context_zenChangeFolderSpace > .menu-icon,
+#context_zenFolderUnloadAll > .menu-icon,
+#context_zenFolderUnpack > .menu-icon,
+#context_zenFolderDelete > .menu-icon,
+#context_zenShareFolder > .menu-icon,
+#context_zenShareSplitView > .menu-icon,
+#context_zenLiveFolderOptions > .menu-icon,
+#context_zenOpenSiteSettings > .menu-icon,
+#context_zenClearSiteData > .menu-icon,
+#context_zenOpenGetAddons > .menu-icon,
+menuitem[data-l10n-id="user-context-add-container2"] > .menu-icon,
+menuitem[data-l10n-id="user-context-manage-containers2"] > .menu-icon,
+menuitem[data-l10n-id="zen-workspace-default-profile"] > .menu-icon,
+menuitem[data-l10n-id="tab-context-zen-add-domain-to-sr"] > .menu-icon,
+menuitem[data-l10n-id="zen-site-data-manage-addons"] > .menu-icon,
+#toolbar-context-manage-extension > .menu-icon,
+#toolbar-context-remove-extension > .menu-icon,
+#toolbar-context-report-extension > .menu-icon,
+menuitem[data-l10n-id="toolbar-context-menu-view-customize-toolbar-2"] > .menu-icon,
+menuitem[data-l10n-id="toolbar-context-menu-view-customize-toolbar"] > .menu-icon,
+#context-add-engine > .menu-icon,
+#context-ask-chat > .menu-icon,
+#context-create-aitab > .menu-icon,
+#context-openlinksmartwindow > .menu-icon,
+#context-bidi-text-direction-toggle > .menu-icon,
+#context-bidi-page-direction-toggle > .menu-icon,
+#context-copy-link-to-highlight > .menu-icon,
+#context-copy-clean-link-to-highlight > .menu-icon,
+#context-remove-highlight > .menu-icon,
+#context-leave-dom-fullscreen > .menu-icon,
+#context-media-eme-learnmore > .menu-icon,
+#context-media-showcontrols > .menu-icon,
+#context-media-hidecontrols > .menu-icon,
+#context-openlinkincontainertab > .menu-icon,
+#context-openlinkincurrent > .menu-icon,
+#context-previewlink > .menu-icon,
+#context-sendaudio > .menu-icon,
+#context-sendimage > .menu-icon,
+#context-sendvideo > .menu-icon,
+#context-setDesktopBackground > .menu-icon,
+#context-viewimagedesc > .menu-icon,
+#context-viewsource-goToLine > .menu-icon,
+#context-visual-search > .menu-icon,
+#context-inspect-a11y > .menu-icon,
+#fill-login-generated-password > .menu-icon,
+#use-relay-mask > .menu-icon,
+#spell-add-dictionaries-main > .menu-icon,
+#spell-add-dictionaries > .menu-icon,
+#spell-add-to-dictionary > .menu-icon,
+#spell-dictionaries > .menu-icon,
+#spell-no-suggestions > .menu-icon,
+#spell-undo-add-to-dictionary > .menu-icon,
+#context-pdfjs-copy > .menu-icon,
+#context-pdfjs-cut > .menu-icon,
+#context-pdfjs-paste > .menu-icon,
+#context-pdfjs-delete > .menu-icon,
+#context-pdfjs-undo > .menu-icon,
+#context-pdfjs-redo > .menu-icon,
+#context-pdfjs-select-all > .menu-icon,
+#context-pdfjs-save-page > .menu-icon,
+#context-pdfjs-copy-page > .menu-icon,
+#context-pdfjs-cut-page > .menu-icon,
+#context-pdfjs-delete-page > .menu-icon,
+#context-pdfjs-comment-selection > .menu-icon,
+#context-pdfjs-highlight-selection > .menu-icon,
+#context-zenOpenLinkInGlance > .menu-icon,
+#context-zenSplitLink > .menu-icon,
+#context_zen-edit-pinned-page > .menu-icon,
+#context_askChat > .menu-icon,
+#context_askChatSummarize > .menu-icon,
+#context_createAITab > .menu-icon,
+#context_fullscreenExit > .menu-icon,
+#context_moveSplitViewToNewGroup > .menu-icon,
+#context_ungroupSplitView > .menu-icon,
+.share-tab-url-item > .menu-icon,
+.share-copy-link > .menu-icon,
+.share-qrcode-item > .menu-icon,
+.share-windows-item > .menu-icon,
+.share-mac-picker-item > .menu-icon,
+:is(#context-sendlinktodevice, #context-sendpagetodevice, #context_sendTabToDevice) menupopup > menuitem > .menu-icon,
+#toolbar-context-customize > .menu-icon,
+#toolbar-context-full-screen-exit > .menu-icon,
+#toolbar-context-move-to-panel > .menu-icon,
+#toolbar-context-remove-from-toolbar > .menu-icon,
+#context_zenSpaceRoutingSettings > .menu-icon,
+menuitem[data-l10n-id="downloads-cmd-copy-download-link"] > .menu-icon,
+menuitem[data-l10n-id="downloads-cmd-pause"] > .menu-icon,
+menuitem[data-l10n-id="downloads-cmd-resume"] > .menu-icon,
+menuitem[data-l10n-id="downloads-cmd-show-menuitem-2"] > .menu-icon,
+menuitem[data-l10n-id="downloads-cmd-unblock"] > .menu-icon,
+menuitem[data-l10n-id="library-boosts-menu-edit"] > .menu-icon,
+menuitem[data-l10n-id="library-downloads-menu-copy"] > .menu-icon,
+menuitem[data-l10n-id="library-downloads-menu-delete"] > .menu-icon,
+menuitem[data-l10n-id="library-downloads-menu-hide"] > .menu-icon,
+menuitem[data-l10n-id="library-downloads-menu-open"] > .menu-icon,
+menuitem[data-l10n-id="library-history-menu-forget"] > .menu-icon,
+menuitem[data-l10n-id="library-history-menu-open"] > .menu-icon,
+menuitem[data-l10n-id="library-media-menu-copy"] > .menu-icon,
+menuitem[data-l10n-id="library-media-menu-open"] > .menu-icon,
+menuitem[data-l10n-id="places-forget-domain-data"] > .menu-icon,
+menuitem[data-l10n-id="zen-boost-edit-delete"] > .menu-icon,
+menuitem[data-l10n-id="zen-boost-edit-rename"] > .menu-icon,
+menuitem[data-l10n-id="zen-boost-edit-reset"] > .menu-icon,
+menuitem[data-l10n-id="zen-boost-edit-shuffle"] > .menu-icon,
+menuitem[data-l10n-id="zen-boost-load"] > .menu-icon,
+menuitem[data-l10n-id="zen-boost-save"] > .menu-icon,
+menuitem[data-l10n-id="zen-panel-ui-workspaces-create"] > .menu-icon,
+menuitem[data-l10n-id="zen-workspaces-panel-change-icon"] > .menu-icon,
+menuitem[data-l10n-id="zen-workspaces-panel-change-name"] > .menu-icon,
+menuitem[data-l10n-id="zen-menubar-appearance"] > .menu-icon,
+:is(menu, menuitem)[data-l10n-id="zen-panel-ui-spaces-label"] > .menu-icon {
+  display: revert !important;
+  visibility: inherit !important;
+  appearance: none !important;
+  width: var(--zm-icon-size) !important;
+  height: var(--zm-icon-size) !important;
+  margin-inline-end: 10px !important;
+  object-fit: contain !important;
+}
+
+/* Back / forward / reload / star row: Firefox pads these icons by 7px, so
+   the box has to be icon + padding or the icon shrinks to a dot */
+#context-navigation > menuitem > .menu-icon {
+  width: calc(var(--zm-icon-size) + 14px) !important;
+  height: calc(var(--zm-icon-size) + 14px) !important;
+  padding: 7px !important;
+  margin: 0 !important;
+  box-sizing: border-box !important;
+}
+
+/* ---- Right-click menu items ------------------------------------------- */
+#context-back { --menuitem-icon: url("icons/back.png") !important; }
+#context-back > .menu-icon { content: url("icons/back.png") !important; }
+#context-forward { --menuitem-icon: url("icons/forward.png") !important; }
+#context-forward > .menu-icon { content: url("icons/forward.png") !important; }
+#context-reload { --menuitem-icon: url("icons/reload.png") !important; }
+#context-reload > .menu-icon { content: url("icons/reload.png") !important; }
+#context-stop { --menuitem-icon: url("icons/close.png") !important; }
+#context-stop > .menu-icon { content: url("icons/close.png") !important; }
+#context-bookmarkpage { --menuitem-icon: url("icons/bookmark.png") !important; }
+#context-bookmarkpage > .menu-icon { content: url("icons/bookmark.png") !important; }
+#context-openlinkintab { --menuitem-icon: url("icons/new-tab.png") !important; }
+#context-openlinkintab > .menu-icon { content: url("icons/new-tab.png") !important; }
+#context-openlink { --menuitem-icon: url("icons/new-window.png") !important; }
+#context-openlink > .menu-icon { content: url("icons/new-window.png") !important; }
+#context-openlinkprivate { --menuitem-icon: url("icons/private.png") !important; }
+#context-openlinkprivate > .menu-icon { content: url("icons/private.png") !important; }
+#context-openlinkinsplitview { --menuitem-icon: url("icons/split.png") !important; }
+#context-openlinkinsplitview > .menu-icon { content: url("icons/split.png") !important; }
+#context-openlinkinusercontext-menu { --menuitem-icon: url("icons/container.png") !important; }
+#context-openlinkinusercontext-menu > .menu-icon { content: url("icons/container.png") !important; }
+#context-bookmarklink { --menuitem-icon: url("icons/bookmark.png") !important; }
+#context-bookmarklink > .menu-icon { content: url("icons/bookmark.png") !important; }
+#context-savelink { --menuitem-icon: url("icons/save.png") !important; }
+#context-savelink > .menu-icon { content: url("icons/save.png") !important; }
+#context-copylink { --menuitem-icon: url("icons/link.png") !important; }
+#context-copylink > .menu-icon { content: url("icons/link.png") !important; }
+#context-stripOnShareLink { --menuitem-icon: url("icons/link.png") !important; }
+#context-stripOnShareLink > .menu-icon { content: url("icons/link.png") !important; }
+#context-copyemail { --menuitem-icon: url("icons/email.png") !important; }
+#context-copyemail > .menu-icon { content: url("icons/email.png") !important; }
+#context-copyphone { --menuitem-icon: url("icons/phone.png") !important; }
+#context-copyphone > .menu-icon { content: url("icons/phone.png") !important; }
+#context-sendlinktodevice { --menuitem-icon: url("icons/send.png") !important; }
+#context-sendlinktodevice > .menu-icon { content: url("icons/send.png") !important; }
+#context-sendpagetodevice { --menuitem-icon: url("icons/send.png") !important; }
+#context-sendpagetodevice > .menu-icon { content: url("icons/send.png") !important; }
+#context-media-play { --menuitem-icon: url("icons/play.png") !important; }
+#context-media-play > .menu-icon { content: url("icons/play.png") !important; }
+#context-media-pause { --menuitem-icon: url("icons/pause.png") !important; }
+#context-media-pause > .menu-icon { content: url("icons/pause.png") !important; }
+#context-media-mute { --menuitem-icon: url("icons/mute.png") !important; }
+#context-media-mute > .menu-icon { content: url("icons/mute.png") !important; }
+#context-media-unmute { --menuitem-icon: url("icons/volume.png") !important; }
+#context-media-unmute > .menu-icon { content: url("icons/volume.png") !important; }
+#context-media-loop { --menuitem-icon: url("icons/repeat.png") !important; }
+#context-media-loop > .menu-icon { content: url("icons/repeat.png") !important; }
+#context-video-pictureinpicture { --menuitem-icon: url("icons/pip.png") !important; }
+#context-video-pictureinpicture > .menu-icon { content: url("icons/pip.png") !important; }
+#context-video-fullscreen { --menuitem-icon: url("icons/fullscreen.png") !important; }
+#context-video-fullscreen > .menu-icon { content: url("icons/fullscreen.png") !important; }
+#context-viewvideo { --menuitem-icon: url("icons/open.png") !important; }
+#context-viewvideo > .menu-icon { content: url("icons/open.png") !important; }
+#context-savevideo { --menuitem-icon: url("icons/save.png") !important; }
+#context-savevideo > .menu-icon { content: url("icons/save.png") !important; }
+#context-saveaudio { --menuitem-icon: url("icons/save.png") !important; }
+#context-saveaudio > .menu-icon { content: url("icons/save.png") !important; }
+#context-video-saveimage { --menuitem-icon: url("icons/save.png") !important; }
+#context-video-saveimage > .menu-icon { content: url("icons/save.png") !important; }
+#context-copyvideourl { --menuitem-icon: url("icons/link.png") !important; }
+#context-copyvideourl > .menu-icon { content: url("icons/link.png") !important; }
+#context-copyaudiourl { --menuitem-icon: url("icons/link.png") !important; }
+#context-copyaudiourl > .menu-icon { content: url("icons/link.png") !important; }
+#context-reloadimage { --menuitem-icon: url("icons/reload.png") !important; }
+#context-reloadimage > .menu-icon { content: url("icons/reload.png") !important; }
+#context-viewimage { --menuitem-icon: url("icons/open.png") !important; }
+#context-viewimage > .menu-icon { content: url("icons/open.png") !important; }
+#context-saveimage { --menuitem-icon: url("icons/save.png") !important; }
+#context-saveimage > .menu-icon { content: url("icons/save.png") !important; }
+#context-copyimage-contents { --menuitem-icon: url("icons/copy.png") !important; }
+#context-copyimage-contents > .menu-icon { content: url("icons/copy.png") !important; }
+#context-copyimage { --menuitem-icon: url("icons/link.png") !important; }
+#context-copyimage > .menu-icon { content: url("icons/link.png") !important; }
+#context-imagetext { --menuitem-icon: url("icons/text-scan.png") !important; }
+#context-imagetext > .menu-icon { content: url("icons/text-scan.png") !important; }
+#context-viewimageinfo { --menuitem-icon: url("icons/info.png") !important; }
+#context-viewimageinfo > .menu-icon { content: url("icons/info.png") !important; }
+#context-savepage { --menuitem-icon: url("icons/save.png") !important; }
+#context-savepage > .menu-icon { content: url("icons/save.png") !important; }
+#context-undo { --menuitem-icon: url("icons/undo.png") !important; }
+#context-undo > .menu-icon { content: url("icons/undo.png") !important; }
+#context-redo { --menuitem-icon: url("icons/redo.png") !important; }
+#context-redo > .menu-icon { content: url("icons/redo.png") !important; }
+#context-cut { --menuitem-icon: url("icons/cut.png") !important; }
+#context-cut > .menu-icon { content: url("icons/cut.png") !important; }
+#context-copy { --menuitem-icon: url("icons/copy.png") !important; }
+#context-copy > .menu-icon { content: url("icons/copy.png") !important; }
+#context-paste { --menuitem-icon: url("icons/paste.png") !important; }
+#context-paste > .menu-icon { content: url("icons/paste.png") !important; }
+#context-paste-no-formatting { --menuitem-icon: url("icons/paste.png") !important; }
+#context-paste-no-formatting > .menu-icon { content: url("icons/paste.png") !important; }
+#context-delete { --menuitem-icon: url("icons/delete.png") !important; }
+#context-delete > .menu-icon { content: url("icons/delete.png") !important; }
+#context-selectall { --menuitem-icon: url("icons/select-all.png") !important; }
+#context-selectall > .menu-icon { content: url("icons/select-all.png") !important; }
+#context-take-screenshot { --menuitem-icon: url("icons/screenshot.png") !important; }
+#context-take-screenshot > .menu-icon { content: url("icons/screenshot.png") !important; }
+#context-searchselect { --menuitem-icon: url("icons/search.png") !important; }
+#context-searchselect > .menu-icon { content: url("icons/search.png") !important; }
+#context-searchselect-private { --menuitem-icon: url("icons/private.png") !important; }
+#context-searchselect-private > .menu-icon { content: url("icons/private.png") !important; }
+#context-translate-selection { --menuitem-icon: url("icons/translate.png") !important; }
+#context-translate-selection > .menu-icon { content: url("icons/translate.png") !important; }
+#context-print-selection { --menuitem-icon: url("icons/print.png") !important; }
+#context-print-selection > .menu-icon { content: url("icons/print.png") !important; }
+#context-viewsource { --menuitem-icon: url("icons/code.png") !important; }
+#context-viewsource > .menu-icon { content: url("icons/code.png") !important; }
+#context-viewpartialsource-selection { --menuitem-icon: url("icons/code.png") !important; }
+#context-viewpartialsource-selection > .menu-icon { content: url("icons/code.png") !important; }
+#context-inspect { --menuitem-icon: url("icons/inspect.png") !important; }
+#context-inspect > .menu-icon { content: url("icons/inspect.png") !important; }
+#manage-saved-logins { --menuitem-icon: url("icons/password.png") !important; }
+#manage-saved-logins > .menu-icon { content: url("icons/password.png") !important; }
+#fill-login { --menuitem-icon: url("icons/password.png") !important; }
+#fill-login > .menu-icon { content: url("icons/password.png") !important; }
+#context-use-mini-window { --menuitem-icon: url("icons/new-window.png") !important; }
+#context-use-mini-window > .menu-icon { content: url("icons/new-window.png") !important; }
+#context_openANewTab { --menuitem-icon: url("icons/new-tab.png") !important; }
+#context_openANewTab > .menu-icon { content: url("icons/new-tab.png") !important; }
+#context_reloadTab { --menuitem-icon: url("icons/reload.png") !important; }
+#context_reloadTab > .menu-icon { content: url("icons/reload.png") !important; }
+#context_reloadSelectedTabs { --menuitem-icon: url("icons/reload.png") !important; }
+#context_reloadSelectedTabs > .menu-icon { content: url("icons/reload.png") !important; }
+#context_playTab { --menuitem-icon: url("icons/play.png") !important; }
+#context_playTab > .menu-icon { content: url("icons/play.png") !important; }
+#context_playSelectedTabs { --menuitem-icon: url("icons/play.png") !important; }
+#context_playSelectedTabs > .menu-icon { content: url("icons/play.png") !important; }
+#context_toggleMuteTab { --menuitem-icon: url("icons/mute.png") !important; }
+#context_toggleMuteTab > .menu-icon { content: url("icons/mute.png") !important; }
+#context_toggleMuteSelectedTabs { --menuitem-icon: url("icons/mute.png") !important; }
+#context_toggleMuteSelectedTabs > .menu-icon { content: url("icons/mute.png") !important; }
+#context_pinTab { --menuitem-icon: url("icons/pin.png") !important; }
+#context_pinTab > .menu-icon { content: url("icons/pin.png") !important; }
+#context_pinSelectedTabs { --menuitem-icon: url("icons/pin.png") !important; }
+#context_pinSelectedTabs > .menu-icon { content: url("icons/pin.png") !important; }
+#context_unpinTab { --menuitem-icon: url("icons/unpin.png") !important; }
+#context_unpinTab > .menu-icon { content: url("icons/unpin.png") !important; }
+#context_unpinSelectedTabs { --menuitem-icon: url("icons/unpin.png") !important; }
+#context_unpinSelectedTabs > .menu-icon { content: url("icons/unpin.png") !important; }
+#context_unloadTab { --menuitem-icon: url("icons/sleep.png") !important; }
+#context_unloadTab > .menu-icon { content: url("icons/sleep.png") !important; }
+#context_duplicateTab { --menuitem-icon: url("icons/duplicate.png") !important; }
+#context_duplicateTab > .menu-icon { content: url("icons/duplicate.png") !important; }
+#context_duplicateTabs { --menuitem-icon: url("icons/duplicate.png") !important; }
+#context_duplicateTabs > .menu-icon { content: url("icons/duplicate.png") !important; }
+#context_bookmarkTab { --menuitem-icon: url("icons/bookmark.png") !important; }
+#context_bookmarkTab > .menu-icon { content: url("icons/bookmark.png") !important; }
+#context_bookmarkSelectedTabs { --menuitem-icon: url("icons/bookmark.png") !important; }
+#context_bookmarkSelectedTabs > .menu-icon { content: url("icons/bookmark.png") !important; }
+#context_moveTabOptions { --menuitem-icon: url("icons/move.png") !important; }
+#context_moveTabOptions > .menu-icon { content: url("icons/move.png") !important; }
+#context_openTabInWindow { --menuitem-icon: url("icons/new-window.png") !important; }
+#context_openTabInWindow > .menu-icon { content: url("icons/new-window.png") !important; }
+#context_reopenInContainer { --menuitem-icon: url("icons/container.png") !important; }
+#context_reopenInContainer > .menu-icon { content: url("icons/container.png") !important; }
+#context_selectAllTabs { --menuitem-icon: url("icons/select-all.png") !important; }
+#context_selectAllTabs > .menu-icon { content: url("icons/select-all.png") !important; }
+#context_shareSelectedTabs { --menuitem-icon: url("icons/share.png") !important; }
+#context_shareSelectedTabs > .menu-icon { content: url("icons/share.png") !important; }
+#context_sendTabToDevice { --menuitem-icon: url("icons/send.png") !important; }
+#context_sendTabToDevice > .menu-icon { content: url("icons/send.png") !important; }
+#context_closeTab { --menuitem-icon: url("icons/close.png") !important; }
+#context_closeTab > .menu-icon { content: url("icons/close.png") !important; }
+#context_closeDuplicateTabs { --menuitem-icon: url("icons/close.png") !important; }
+#context_closeDuplicateTabs > .menu-icon { content: url("icons/close.png") !important; }
+#context_closeTabOptions { --menuitem-icon: url("icons/close.png") !important; }
+#context_closeTabOptions > .menu-icon { content: url("icons/close.png") !important; }
+#context_undoCloseTab { --menuitem-icon: url("icons/undo.png") !important; }
+#context_undoCloseTab > .menu-icon { content: url("icons/undo.png") !important; }
+#context_moveTabToNewGroup { --menuitem-icon: url("icons/tab-groups.png") !important; }
+#context_moveTabToNewGroup > .menu-icon { content: url("icons/tab-groups.png") !important; }
+#context_moveTabToGroup { --menuitem-icon: url("icons/tab-groups.png") !important; }
+#context_moveTabToGroup > .menu-icon { content: url("icons/tab-groups.png") !important; }
+#context_zenMoveToFolder { --menuitem-icon: url("icons/folder.png") !important; }
+#context_zenMoveToFolder > .menu-icon { content: url("icons/folder.png") !important; }
+#context_zenSplitTabs { --menuitem-icon: url("icons/split.png") !important; }
+#context_zenSplitTabs > .menu-icon { content: url("icons/split.png") !important; }
+#context_zen-add-essential { --menuitem-icon: url("icons/essentials.png") !important; }
+#context_zen-add-essential > .menu-icon { content: url("icons/essentials.png") !important; }
+#context_zen-remove-essential { --menuitem-icon: url("icons/essentials.png") !important; }
+#context_zen-remove-essential > .menu-icon { content: url("icons/essentials.png") !important; }
+#context_zen-edit-tab-title { --menuitem-icon: url("icons/rename.png") !important; }
+#context_zen-edit-tab-title > .menu-icon { content: url("icons/rename.png") !important; }
+#context_zen-edit-tab-icon { --menuitem-icon: url("icons/emoji.png") !important; }
+#context_zen-edit-tab-icon > .menu-icon { content: url("icons/emoji.png") !important; }
+#context_zen-reset-pinned-tab { --menuitem-icon: url("icons/reload.png") !important; }
+#context_zen-reset-pinned-tab > .menu-icon { content: url("icons/reload.png") !important; }
+#context_zen-replace-pinned-url-with-current { --menuitem-icon: url("icons/link.png") !important; }
+#context_zen-replace-pinned-url-with-current > .menu-icon { content: url("icons/link.png") !important; }
+#context_zen-edit-pinned-url { --menuitem-icon: url("icons/link.png") !important; }
+#context_zen-edit-pinned-url > .menu-icon { content: url("icons/link.png") !important; }
+#toolbar-context-openANewTab { --menuitem-icon: url("icons/new-tab.png") !important; }
+#toolbar-context-openANewTab > .menu-icon { content: url("icons/new-tab.png") !important; }
+#toolbar-context-reloadSelectedTab { --menuitem-icon: url("icons/reload.png") !important; }
+#toolbar-context-reloadSelectedTab > .menu-icon { content: url("icons/reload.png") !important; }
+#toolbar-context-reloadSelectedTabs { --menuitem-icon: url("icons/reload.png") !important; }
+#toolbar-context-reloadSelectedTabs > .menu-icon { content: url("icons/reload.png") !important; }
+#toolbar-context-bookmarkSelectedTab { --menuitem-icon: url("icons/bookmark.png") !important; }
+#toolbar-context-bookmarkSelectedTab > .menu-icon { content: url("icons/bookmark.png") !important; }
+#toolbar-context-bookmarkSelectedTabs { --menuitem-icon: url("icons/bookmark.png") !important; }
+#toolbar-context-bookmarkSelectedTabs > .menu-icon { content: url("icons/bookmark.png") !important; }
+#toolbar-context-selectAllTabs { --menuitem-icon: url("icons/select-all.png") !important; }
+#toolbar-context-selectAllTabs > .menu-icon { content: url("icons/select-all.png") !important; }
+#toolbar-context-undoCloseTab { --menuitem-icon: url("icons/undo.png") !important; }
+#toolbar-context-undoCloseTab > .menu-icon { content: url("icons/undo.png") !important; }
+#zen-context-menu-compact-mode { --menuitem-icon: url("icons/sidebar.png") !important; }
+#zen-context-menu-compact-mode > .menu-icon { content: url("icons/sidebar.png") !important; }
+#zen-context-menu-new-folder { --menuitem-icon: url("icons/folder-plus.png") !important; }
+#zen-context-menu-new-folder > .menu-icon { content: url("icons/folder-plus.png") !important; }
+#zen-context-menu-new-folder-toolbar { --menuitem-icon: url("icons/folder-plus.png") !important; }
+#zen-context-menu-new-folder-toolbar > .menu-icon { content: url("icons/folder-plus.png") !important; }
+menuitem[data-l10n-id="zen-toolbar-context-new-folder"] { --menuitem-icon: url("icons/folder-plus.png") !important; }
+menuitem[data-l10n-id="zen-toolbar-context-new-folder"] > .menu-icon { content: url("icons/folder-plus.png") !important; }
+menuitem[command="cmd_zenOpenFolderCreation"] { --menuitem-icon: url("icons/folder-plus.png") !important; }
+menuitem[command="cmd_zenOpenFolderCreation"] > .menu-icon { content: url("icons/folder-plus.png") !important; }
+:is(menu, menuitem)[data-l10n-id="zen-panel-ui-live-folder-create"] { --menuitem-icon: url("icons/folder.png") !important; }
+:is(menu, menuitem)[data-l10n-id="zen-panel-ui-live-folder-create"] > .menu-icon { content: url("icons/folder.png") !important; }
+menuitem[command="cmd_zenOpenZenThemePicker"] { --menuitem-icon: url("icons/palette.png") !important; }
+menuitem[command="cmd_zenOpenZenThemePicker"] > .menu-icon { content: url("icons/palette.png") !important; }
+menuitem[data-l10n-id="zen-workspaces-change-theme"] { --menuitem-icon: url("icons/palette.png") !important; }
+menuitem[data-l10n-id="zen-workspaces-change-theme"] > .menu-icon { content: url("icons/palette.png") !important; }
+:is(menu, menuitem)[data-l10n-id="zen-workspaces-panel-context-default-profile"] { --menuitem-icon: url("icons/user.png") !important; }
+:is(menu, menuitem)[data-l10n-id="zen-workspaces-panel-context-default-profile"] > .menu-icon { content: url("icons/user.png") !important; }
+#toolbar-context-customize-sidebar { --menuitem-icon: url("icons/settings.png") !important; }
+#toolbar-context-customize-sidebar > .menu-icon { content: url("icons/settings.png") !important; }
+#toolbar-context-toggle-vertical-tabs { --menuitem-icon: url("icons/sidebar.png") !important; }
+#toolbar-context-toggle-vertical-tabs > .menu-icon { content: url("icons/sidebar.png") !important; }
+#context_moveToStart { --menuitem-icon: url("icons/arrow-up.png") !important; }
+#context_moveToStart > .menu-icon { content: url("icons/arrow-up.png") !important; }
+#context_moveToEnd { --menuitem-icon: url("icons/arrow-down.png") !important; }
+#context_moveToEnd > .menu-icon { content: url("icons/arrow-down.png") !important; }
+#context_openTabInMiniWindow { --menuitem-icon: url("icons/new-window.png") !important; }
+#context_openTabInMiniWindow > .menu-icon { content: url("icons/new-window.png") !important; }
+#context_closeTabsToTheStart { --menuitem-icon: url("icons/arrow-up.png") !important; }
+#context_closeTabsToTheStart > .menu-icon { content: url("icons/arrow-up.png") !important; }
+#context_closeTabsToTheEnd { --menuitem-icon: url("icons/arrow-down.png") !important; }
+#context_closeTabsToTheEnd > .menu-icon { content: url("icons/arrow-down.png") !important; }
+#context_closeOtherTabs { --menuitem-icon: url("icons/close.png") !important; }
+#context_closeOtherTabs > .menu-icon { content: url("icons/close.png") !important; }
+#context_moveTabToGroupNewGroup { --menuitem-icon: url("icons/plus.png") !important; }
+#context_moveTabToGroupNewGroup > .menu-icon { content: url("icons/plus.png") !important; }
+#context_moveTabToSavedGroup { --menuitem-icon: url("icons/tab-groups.png") !important; }
+#context_moveTabToSavedGroup > .menu-icon { content: url("icons/tab-groups.png") !important; }
+#context_ungroupTab { --menuitem-icon: url("icons/tab-groups.png") !important; }
+#context_ungroupTab > .menu-icon { content: url("icons/tab-groups.png") !important; }
+#context_moveTabToSplitView { --menuitem-icon: url("icons/split.png") !important; }
+#context_moveTabToSplitView > .menu-icon { content: url("icons/split.png") !important; }
+#context_separateSplitView { --menuitem-icon: url("icons/split.png") !important; }
+#context_separateSplitView > .menu-icon { content: url("icons/split.png") !important; }
+#context_reverseSplitView { --menuitem-icon: url("icons/split.png") !important; }
+#context_reverseSplitView > .menu-icon { content: url("icons/split.png") !important; }
+#context_addNote { --menuitem-icon: url("icons/rename.png") !important; }
+#context_addNote > .menu-icon { content: url("icons/rename.png") !important; }
+#context_editNote { --menuitem-icon: url("icons/rename.png") !important; }
+#context_editNote > .menu-icon { content: url("icons/rename.png") !important; }
+#context-media-playbackrate { --menuitem-icon: url("icons/speed.png") !important; }
+#context-media-playbackrate > .menu-icon { content: url("icons/speed.png") !important; }
+#frame { --menuitem-icon: url("icons/new-window.png") !important; }
+#frame > .menu-icon { content: url("icons/new-window.png") !important; }
+#context-showonlythisframe { --menuitem-icon: url("icons/open.png") !important; }
+#context-showonlythisframe > .menu-icon { content: url("icons/open.png") !important; }
+#context-openframeintab { --menuitem-icon: url("icons/new-tab.png") !important; }
+#context-openframeintab > .menu-icon { content: url("icons/new-tab.png") !important; }
+#context-openframe { --menuitem-icon: url("icons/new-window.png") !important; }
+#context-openframe > .menu-icon { content: url("icons/new-window.png") !important; }
+#context-reloadframe { --menuitem-icon: url("icons/reload.png") !important; }
+#context-reloadframe > .menu-icon { content: url("icons/reload.png") !important; }
+#context-bookmarkframe { --menuitem-icon: url("icons/bookmark.png") !important; }
+#context-bookmarkframe > .menu-icon { content: url("icons/bookmark.png") !important; }
+#context-saveframe { --menuitem-icon: url("icons/save.png") !important; }
+#context-saveframe > .menu-icon { content: url("icons/save.png") !important; }
+#context-printframe { --menuitem-icon: url("icons/print.png") !important; }
+#context-printframe > .menu-icon { content: url("icons/print.png") !important; }
+#context-viewframesource { --menuitem-icon: url("icons/code.png") !important; }
+#context-viewframesource > .menu-icon { content: url("icons/code.png") !important; }
+#context-viewframeinfo { --menuitem-icon: url("icons/info.png") !important; }
+#context-viewframeinfo > .menu-icon { content: url("icons/info.png") !important; }
+#context_zenEditWorkspace { --menuitem-icon: url("icons/rename.png") !important; }
+#context_zenEditWorkspace > .menu-icon { content: url("icons/rename.png") !important; }
+#context_zenEditWorkspaceIcon { --menuitem-icon: url("icons/emoji.png") !important; }
+#context_zenEditWorkspaceIcon > .menu-icon { content: url("icons/emoji.png") !important; }
+#context_zenManageWorkspaces { --menuitem-icon: url("icons/settings.png") !important; }
+#context_zenManageWorkspaces > .menu-icon { content: url("icons/settings.png") !important; }
+#context_zenUnloadWorkspace { --menuitem-icon: url("icons/sleep.png") !important; }
+#context_zenUnloadWorkspace > .menu-icon { content: url("icons/sleep.png") !important; }
+#context_zenUnloadAllOtherWorkspace { --menuitem-icon: url("icons/sleep.png") !important; }
+#context_zenUnloadAllOtherWorkspace > .menu-icon { content: url("icons/sleep.png") !important; }
+#context_zenDeleteWorkspace { --menuitem-icon: url("icons/delete.png") !important; }
+#context_zenDeleteWorkspace > .menu-icon { content: url("icons/delete.png") !important; }
+#context_zenChangeWorkspaceTheme { --menuitem-icon: url("icons/palette.png") !important; }
+#context_zenChangeWorkspaceTheme > .menu-icon { content: url("icons/palette.png") !important; }
+#context_zenShareWorkspace { --menuitem-icon: url("icons/share.png") !important; }
+#context_zenShareWorkspace > .menu-icon { content: url("icons/share.png") !important; }
+#context_zenFolderRename { --menuitem-icon: url("icons/rename.png") !important; }
+#context_zenFolderRename > .menu-icon { content: url("icons/rename.png") !important; }
+#context_zenFolderChangeIcon { --menuitem-icon: url("icons/emoji.png") !important; }
+#context_zenFolderChangeIcon > .menu-icon { content: url("icons/emoji.png") !important; }
+#context_zenFolderNewSubfolder { --menuitem-icon: url("icons/folder-plus.png") !important; }
+#context_zenFolderNewSubfolder > .menu-icon { content: url("icons/folder-plus.png") !important; }
+#context_zenFolderToSpace { --menuitem-icon: url("icons/move.png") !important; }
+#context_zenFolderToSpace > .menu-icon { content: url("icons/move.png") !important; }
+#context_zenChangeFolderSpace { --menuitem-icon: url("icons/move.png") !important; }
+#context_zenChangeFolderSpace > .menu-icon { content: url("icons/move.png") !important; }
+#context_zenFolderUnloadAll { --menuitem-icon: url("icons/sleep.png") !important; }
+#context_zenFolderUnloadAll > .menu-icon { content: url("icons/sleep.png") !important; }
+#context_zenFolderUnpack { --menuitem-icon: url("icons/open.png") !important; }
+#context_zenFolderUnpack > .menu-icon { content: url("icons/open.png") !important; }
+#context_zenFolderDelete { --menuitem-icon: url("icons/delete.png") !important; }
+#context_zenFolderDelete > .menu-icon { content: url("icons/delete.png") !important; }
+#context_zenShareFolder { --menuitem-icon: url("icons/share.png") !important; }
+#context_zenShareFolder > .menu-icon { content: url("icons/share.png") !important; }
+#context_zenShareSplitView { --menuitem-icon: url("icons/share.png") !important; }
+#context_zenShareSplitView > .menu-icon { content: url("icons/share.png") !important; }
+#context_zenLiveFolderOptions { --menuitem-icon: url("icons/settings.png") !important; }
+#context_zenLiveFolderOptions > .menu-icon { content: url("icons/settings.png") !important; }
+#context_zenOpenSiteSettings { --menuitem-icon: url("icons/tune.png") !important; }
+#context_zenOpenSiteSettings > .menu-icon { content: url("icons/tune.png") !important; }
+#context_zenClearSiteData { --menuitem-icon: url("icons/delete.png") !important; }
+#context_zenClearSiteData > .menu-icon { content: url("icons/delete.png") !important; }
+#context_zenOpenGetAddons { --menuitem-icon: url("icons/extensions.png") !important; }
+#context_zenOpenGetAddons > .menu-icon { content: url("icons/extensions.png") !important; }
+menuitem[data-l10n-id="user-context-add-container2"] { --menuitem-icon: url("icons/plus.png") !important; }
+menuitem[data-l10n-id="user-context-add-container2"] > .menu-icon { content: url("icons/plus.png") !important; }
+menuitem[data-l10n-id="user-context-manage-containers2"] { --menuitem-icon: url("icons/settings.png") !important; }
+menuitem[data-l10n-id="user-context-manage-containers2"] > .menu-icon { content: url("icons/settings.png") !important; }
+menuitem[data-l10n-id="zen-workspace-default-profile"] { --menuitem-icon: url("icons/user.png") !important; }
+menuitem[data-l10n-id="zen-workspace-default-profile"] > .menu-icon { content: url("icons/user.png") !important; }
+menuitem[data-l10n-id="tab-context-zen-add-domain-to-sr"] { --menuitem-icon: url("icons/route.png") !important; }
+menuitem[data-l10n-id="tab-context-zen-add-domain-to-sr"] > .menu-icon { content: url("icons/route.png") !important; }
+menuitem[data-l10n-id="zen-site-data-manage-addons"] { --menuitem-icon: url("icons/settings.png") !important; }
+menuitem[data-l10n-id="zen-site-data-manage-addons"] > .menu-icon { content: url("icons/settings.png") !important; }
+#toolbar-context-manage-extension { --menuitem-icon: url("icons/extensions.png") !important; }
+#toolbar-context-manage-extension > .menu-icon { content: url("icons/extensions.png") !important; }
+#toolbar-context-remove-extension { --menuitem-icon: url("icons/delete.png") !important; }
+#toolbar-context-remove-extension > .menu-icon { content: url("icons/delete.png") !important; }
+#toolbar-context-report-extension { --menuitem-icon: url("icons/flag.png") !important; }
+#toolbar-context-report-extension > .menu-icon { content: url("icons/flag.png") !important; }
+menuitem[data-l10n-id="toolbar-context-menu-view-customize-toolbar-2"] { --menuitem-icon: url("icons/brush.png") !important; }
+menuitem[data-l10n-id="toolbar-context-menu-view-customize-toolbar-2"] > .menu-icon { content: url("icons/brush.png") !important; }
+menuitem[data-l10n-id="toolbar-context-menu-view-customize-toolbar"] { --menuitem-icon: url("icons/brush.png") !important; }
+menuitem[data-l10n-id="toolbar-context-menu-view-customize-toolbar"] > .menu-icon { content: url("icons/brush.png") !important; }
+#context-add-engine { --menuitem-icon: url("icons/search.png") !important; }
+#context-add-engine > .menu-icon { content: url("icons/search.png") !important; }
+#context-ask-chat { --menuitem-icon: url("icons/magic.png") !important; }
+#context-ask-chat > .menu-icon { content: url("icons/magic.png") !important; }
+#context-create-aitab { --menuitem-icon: url("icons/magic.png") !important; }
+#context-create-aitab > .menu-icon { content: url("icons/magic.png") !important; }
+#context-openlinksmartwindow { --menuitem-icon: url("icons/magic.png") !important; }
+#context-openlinksmartwindow > .menu-icon { content: url("icons/magic.png") !important; }
+#context-bidi-text-direction-toggle { --menuitem-icon: url("icons/swap.png") !important; }
+#context-bidi-text-direction-toggle > .menu-icon { content: url("icons/swap.png") !important; }
+#context-bidi-page-direction-toggle { --menuitem-icon: url("icons/swap.png") !important; }
+#context-bidi-page-direction-toggle > .menu-icon { content: url("icons/swap.png") !important; }
+#context-copy-link-to-highlight { --menuitem-icon: url("icons/link.png") !important; }
+#context-copy-link-to-highlight > .menu-icon { content: url("icons/link.png") !important; }
+#context-copy-clean-link-to-highlight { --menuitem-icon: url("icons/link.png") !important; }
+#context-copy-clean-link-to-highlight > .menu-icon { content: url("icons/link.png") !important; }
+#context-remove-highlight { --menuitem-icon: url("icons/delete.png") !important; }
+#context-remove-highlight > .menu-icon { content: url("icons/delete.png") !important; }
+#context-leave-dom-fullscreen { --menuitem-icon: url("icons/fullscreen.png") !important; }
+#context-leave-dom-fullscreen > .menu-icon { content: url("icons/fullscreen.png") !important; }
+#context-media-eme-learnmore { --menuitem-icon: url("icons/help.png") !important; }
+#context-media-eme-learnmore > .menu-icon { content: url("icons/help.png") !important; }
+#context-media-showcontrols { --menuitem-icon: url("icons/eye.png") !important; }
+#context-media-showcontrols > .menu-icon { content: url("icons/eye.png") !important; }
+#context-media-hidecontrols { --menuitem-icon: url("icons/private.png") !important; }
+#context-media-hidecontrols > .menu-icon { content: url("icons/private.png") !important; }
+#context-openlinkincontainertab { --menuitem-icon: url("icons/container.png") !important; }
+#context-openlinkincontainertab > .menu-icon { content: url("icons/container.png") !important; }
+#context-openlinkincurrent { --menuitem-icon: url("icons/open.png") !important; }
+#context-openlinkincurrent > .menu-icon { content: url("icons/open.png") !important; }
+#context-previewlink { --menuitem-icon: url("icons/eye.png") !important; }
+#context-previewlink > .menu-icon { content: url("icons/eye.png") !important; }
+#context-sendaudio { --menuitem-icon: url("icons/email.png") !important; }
+#context-sendaudio > .menu-icon { content: url("icons/email.png") !important; }
+#context-sendimage { --menuitem-icon: url("icons/email.png") !important; }
+#context-sendimage > .menu-icon { content: url("icons/email.png") !important; }
+#context-sendvideo { --menuitem-icon: url("icons/email.png") !important; }
+#context-sendvideo > .menu-icon { content: url("icons/email.png") !important; }
+#context-setDesktopBackground { --menuitem-icon: url("icons/media.png") !important; }
+#context-setDesktopBackground > .menu-icon { content: url("icons/media.png") !important; }
+#context-viewimagedesc { --menuitem-icon: url("icons/info.png") !important; }
+#context-viewimagedesc > .menu-icon { content: url("icons/info.png") !important; }
+#context-viewsource-goToLine { --menuitem-icon: url("icons/list.png") !important; }
+#context-viewsource-goToLine > .menu-icon { content: url("icons/list.png") !important; }
+#context-visual-search { --menuitem-icon: url("icons/search.png") !important; }
+#context-visual-search > .menu-icon { content: url("icons/search.png") !important; }
+#context-inspect-a11y { --menuitem-icon: url("icons/inspect.png") !important; }
+#context-inspect-a11y > .menu-icon { content: url("icons/inspect.png") !important; }
+#fill-login-generated-password { --menuitem-icon: url("icons/password.png") !important; }
+#fill-login-generated-password > .menu-icon { content: url("icons/password.png") !important; }
+#use-relay-mask { --menuitem-icon: url("icons/shield.png") !important; }
+#use-relay-mask > .menu-icon { content: url("icons/shield.png") !important; }
+#spell-add-dictionaries-main { --menuitem-icon: url("icons/download.png") !important; }
+#spell-add-dictionaries-main > .menu-icon { content: url("icons/download.png") !important; }
+#spell-add-dictionaries { --menuitem-icon: url("icons/download.png") !important; }
+#spell-add-dictionaries > .menu-icon { content: url("icons/download.png") !important; }
+#spell-add-to-dictionary { --menuitem-icon: url("icons/plus.png") !important; }
+#spell-add-to-dictionary > .menu-icon { content: url("icons/plus.png") !important; }
+#spell-dictionaries { --menuitem-icon: url("icons/translate.png") !important; }
+#spell-dictionaries > .menu-icon { content: url("icons/translate.png") !important; }
+#spell-no-suggestions { --menuitem-icon: url("icons/help.png") !important; }
+#spell-no-suggestions > .menu-icon { content: url("icons/help.png") !important; }
+#spell-undo-add-to-dictionary { --menuitem-icon: url("icons/undo.png") !important; }
+#spell-undo-add-to-dictionary > .menu-icon { content: url("icons/undo.png") !important; }
+#context-pdfjs-copy { --menuitem-icon: url("icons/copy.png") !important; }
+#context-pdfjs-copy > .menu-icon { content: url("icons/copy.png") !important; }
+#context-pdfjs-cut { --menuitem-icon: url("icons/cut.png") !important; }
+#context-pdfjs-cut > .menu-icon { content: url("icons/cut.png") !important; }
+#context-pdfjs-paste { --menuitem-icon: url("icons/paste.png") !important; }
+#context-pdfjs-paste > .menu-icon { content: url("icons/paste.png") !important; }
+#context-pdfjs-delete { --menuitem-icon: url("icons/delete.png") !important; }
+#context-pdfjs-delete > .menu-icon { content: url("icons/delete.png") !important; }
+#context-pdfjs-undo { --menuitem-icon: url("icons/undo.png") !important; }
+#context-pdfjs-undo > .menu-icon { content: url("icons/undo.png") !important; }
+#context-pdfjs-redo { --menuitem-icon: url("icons/redo.png") !important; }
+#context-pdfjs-redo > .menu-icon { content: url("icons/redo.png") !important; }
+#context-pdfjs-select-all { --menuitem-icon: url("icons/select-all.png") !important; }
+#context-pdfjs-select-all > .menu-icon { content: url("icons/select-all.png") !important; }
+#context-pdfjs-save-page { --menuitem-icon: url("icons/save.png") !important; }
+#context-pdfjs-save-page > .menu-icon { content: url("icons/save.png") !important; }
+#context-pdfjs-copy-page { --menuitem-icon: url("icons/copy.png") !important; }
+#context-pdfjs-copy-page > .menu-icon { content: url("icons/copy.png") !important; }
+#context-pdfjs-cut-page { --menuitem-icon: url("icons/cut.png") !important; }
+#context-pdfjs-cut-page > .menu-icon { content: url("icons/cut.png") !important; }
+#context-pdfjs-delete-page { --menuitem-icon: url("icons/delete.png") !important; }
+#context-pdfjs-delete-page > .menu-icon { content: url("icons/delete.png") !important; }
+#context-pdfjs-comment-selection { --menuitem-icon: url("icons/chat.png") !important; }
+#context-pdfjs-comment-selection > .menu-icon { content: url("icons/chat.png") !important; }
+#context-pdfjs-highlight-selection { --menuitem-icon: url("icons/brush.png") !important; }
+#context-pdfjs-highlight-selection > .menu-icon { content: url("icons/brush.png") !important; }
+#context-zenOpenLinkInGlance { --menuitem-icon: url("icons/glance.png") !important; }
+#context-zenOpenLinkInGlance > .menu-icon { content: url("icons/glance.png") !important; }
+#context-zenSplitLink { --menuitem-icon: url("icons/split.png") !important; }
+#context-zenSplitLink > .menu-icon { content: url("icons/split.png") !important; }
+#context_zen-edit-pinned-page { --menuitem-icon: url("icons/rename.png") !important; }
+#context_zen-edit-pinned-page > .menu-icon { content: url("icons/rename.png") !important; }
+#context_askChat { --menuitem-icon: url("icons/magic.png") !important; }
+#context_askChat > .menu-icon { content: url("icons/magic.png") !important; }
+#context_askChatSummarize { --menuitem-icon: url("icons/magic.png") !important; }
+#context_askChatSummarize > .menu-icon { content: url("icons/magic.png") !important; }
+#context_createAITab { --menuitem-icon: url("icons/magic.png") !important; }
+#context_createAITab > .menu-icon { content: url("icons/magic.png") !important; }
+#context_fullscreenExit { --menuitem-icon: url("icons/fullscreen.png") !important; }
+#context_fullscreenExit > .menu-icon { content: url("icons/fullscreen.png") !important; }
+#context_moveSplitViewToNewGroup { --menuitem-icon: url("icons/tab-groups.png") !important; }
+#context_moveSplitViewToNewGroup > .menu-icon { content: url("icons/tab-groups.png") !important; }
+#context_ungroupSplitView { --menuitem-icon: url("icons/tab-groups.png") !important; }
+#context_ungroupSplitView > .menu-icon { content: url("icons/tab-groups.png") !important; }
+.share-tab-url-item { --menuitem-icon: url("icons/share.png") !important; }
+.share-tab-url-item > .menu-icon { content: url("icons/share.png") !important; }
+.share-copy-link { --menuitem-icon: url("icons/link.png") !important; }
+.share-copy-link > .menu-icon { content: url("icons/link.png") !important; }
+.share-qrcode-item { --menuitem-icon: url("icons/qr.png") !important; }
+.share-qrcode-item > .menu-icon { content: url("icons/qr.png") !important; }
+.share-windows-item { --menuitem-icon: url("icons/share.png") !important; }
+.share-windows-item > .menu-icon { content: url("icons/share.png") !important; }
+.share-mac-picker-item { --menuitem-icon: url("icons/share.png") !important; }
+.share-mac-picker-item > .menu-icon { content: url("icons/share.png") !important; }
+:is(#context-sendlinktodevice, #context-sendpagetodevice, #context_sendTabToDevice) menupopup > menuitem { --menuitem-icon: url("icons/mobile.png") !important; }
+:is(#context-sendlinktodevice, #context-sendpagetodevice, #context_sendTabToDevice) menupopup > menuitem > .menu-icon { content: url("icons/mobile.png") !important; }
+#toolbar-context-customize { --menuitem-icon: url("icons/brush.png") !important; }
+#toolbar-context-customize > .menu-icon { content: url("icons/brush.png") !important; }
+#toolbar-context-full-screen-exit { --menuitem-icon: url("icons/fullscreen.png") !important; }
+#toolbar-context-full-screen-exit > .menu-icon { content: url("icons/fullscreen.png") !important; }
+#toolbar-context-move-to-panel { --menuitem-icon: url("icons/move.png") !important; }
+#toolbar-context-move-to-panel > .menu-icon { content: url("icons/move.png") !important; }
+#toolbar-context-remove-from-toolbar { --menuitem-icon: url("icons/delete.png") !important; }
+#toolbar-context-remove-from-toolbar > .menu-icon { content: url("icons/delete.png") !important; }
+#context_zenSpaceRoutingSettings { --menuitem-icon: url("icons/route.png") !important; }
+#context_zenSpaceRoutingSettings > .menu-icon { content: url("icons/route.png") !important; }
+menuitem[data-l10n-id="downloads-cmd-copy-download-link"] { --menuitem-icon: url("icons/link.png") !important; }
+menuitem[data-l10n-id="downloads-cmd-copy-download-link"] > .menu-icon { content: url("icons/link.png") !important; }
+menuitem[data-l10n-id="downloads-cmd-pause"] { --menuitem-icon: url("icons/pause.png") !important; }
+menuitem[data-l10n-id="downloads-cmd-pause"] > .menu-icon { content: url("icons/pause.png") !important; }
+menuitem[data-l10n-id="downloads-cmd-resume"] { --menuitem-icon: url("icons/play.png") !important; }
+menuitem[data-l10n-id="downloads-cmd-resume"] > .menu-icon { content: url("icons/play.png") !important; }
+menuitem[data-l10n-id="downloads-cmd-show-menuitem-2"] { --menuitem-icon: url("icons/folder.png") !important; }
+menuitem[data-l10n-id="downloads-cmd-show-menuitem-2"] > .menu-icon { content: url("icons/folder.png") !important; }
+menuitem[data-l10n-id="downloads-cmd-unblock"] { --menuitem-icon: url("icons/shield.png") !important; }
+menuitem[data-l10n-id="downloads-cmd-unblock"] > .menu-icon { content: url("icons/shield.png") !important; }
+menuitem[data-l10n-id="library-boosts-menu-edit"] { --menuitem-icon: url("icons/rename.png") !important; }
+menuitem[data-l10n-id="library-boosts-menu-edit"] > .menu-icon { content: url("icons/rename.png") !important; }
+menuitem[data-l10n-id="library-downloads-menu-copy"] { --menuitem-icon: url("icons/copy.png") !important; }
+menuitem[data-l10n-id="library-downloads-menu-copy"] > .menu-icon { content: url("icons/copy.png") !important; }
+menuitem[data-l10n-id="library-downloads-menu-delete"] { --menuitem-icon: url("icons/delete.png") !important; }
+menuitem[data-l10n-id="library-downloads-menu-delete"] > .menu-icon { content: url("icons/delete.png") !important; }
+menuitem[data-l10n-id="library-downloads-menu-hide"] { --menuitem-icon: url("icons/private.png") !important; }
+menuitem[data-l10n-id="library-downloads-menu-hide"] > .menu-icon { content: url("icons/private.png") !important; }
+menuitem[data-l10n-id="library-downloads-menu-open"] { --menuitem-icon: url("icons/open.png") !important; }
+menuitem[data-l10n-id="library-downloads-menu-open"] > .menu-icon { content: url("icons/open.png") !important; }
+menuitem[data-l10n-id="library-history-menu-forget"] { --menuitem-icon: url("icons/delete.png") !important; }
+menuitem[data-l10n-id="library-history-menu-forget"] > .menu-icon { content: url("icons/delete.png") !important; }
+menuitem[data-l10n-id="library-history-menu-open"] { --menuitem-icon: url("icons/open.png") !important; }
+menuitem[data-l10n-id="library-history-menu-open"] > .menu-icon { content: url("icons/open.png") !important; }
+menuitem[data-l10n-id="library-media-menu-copy"] { --menuitem-icon: url("icons/copy.png") !important; }
+menuitem[data-l10n-id="library-media-menu-copy"] > .menu-icon { content: url("icons/copy.png") !important; }
+menuitem[data-l10n-id="library-media-menu-open"] { --menuitem-icon: url("icons/open.png") !important; }
+menuitem[data-l10n-id="library-media-menu-open"] > .menu-icon { content: url("icons/open.png") !important; }
+menuitem[data-l10n-id="places-forget-domain-data"] { --menuitem-icon: url("icons/delete.png") !important; }
+menuitem[data-l10n-id="places-forget-domain-data"] > .menu-icon { content: url("icons/delete.png") !important; }
+menuitem[data-l10n-id="zen-boost-edit-delete"] { --menuitem-icon: url("icons/delete.png") !important; }
+menuitem[data-l10n-id="zen-boost-edit-delete"] > .menu-icon { content: url("icons/delete.png") !important; }
+menuitem[data-l10n-id="zen-boost-edit-rename"] { --menuitem-icon: url("icons/rename.png") !important; }
+menuitem[data-l10n-id="zen-boost-edit-rename"] > .menu-icon { content: url("icons/rename.png") !important; }
+menuitem[data-l10n-id="zen-boost-edit-reset"] { --menuitem-icon: url("icons/reload.png") !important; }
+menuitem[data-l10n-id="zen-boost-edit-reset"] > .menu-icon { content: url("icons/reload.png") !important; }
+menuitem[data-l10n-id="zen-boost-edit-shuffle"] { --menuitem-icon: url("icons/dice.png") !important; }
+menuitem[data-l10n-id="zen-boost-edit-shuffle"] > .menu-icon { content: url("icons/dice.png") !important; }
+menuitem[data-l10n-id="zen-boost-load"] { --menuitem-icon: url("icons/open.png") !important; }
+menuitem[data-l10n-id="zen-boost-load"] > .menu-icon { content: url("icons/open.png") !important; }
+menuitem[data-l10n-id="zen-boost-save"] { --menuitem-icon: url("icons/save.png") !important; }
+menuitem[data-l10n-id="zen-boost-save"] > .menu-icon { content: url("icons/save.png") !important; }
+menuitem[data-l10n-id="zen-panel-ui-workspaces-create"] { --menuitem-icon: url("icons/plus.png") !important; }
+menuitem[data-l10n-id="zen-panel-ui-workspaces-create"] > .menu-icon { content: url("icons/plus.png") !important; }
+menuitem[data-l10n-id="zen-workspaces-panel-change-icon"] { --menuitem-icon: url("icons/emoji.png") !important; }
+menuitem[data-l10n-id="zen-workspaces-panel-change-icon"] > .menu-icon { content: url("icons/emoji.png") !important; }
+menuitem[data-l10n-id="zen-workspaces-panel-change-name"] { --menuitem-icon: url("icons/rename.png") !important; }
+menuitem[data-l10n-id="zen-workspaces-panel-change-name"] > .menu-icon { content: url("icons/rename.png") !important; }
+menuitem[data-l10n-id="zen-menubar-appearance"] { --menuitem-icon: url("icons/palette.png") !important; }
+menuitem[data-l10n-id="zen-menubar-appearance"] > .menu-icon { content: url("icons/palette.png") !important; }
+:is(menu, menuitem)[data-l10n-id="zen-panel-ui-spaces-label"] { --menuitem-icon: url("icons/spaces.png") !important; }
+:is(menu, menuitem)[data-l10n-id="zen-panel-ui-spaces-label"] > .menu-icon { content: url("icons/spaces.png") !important; }
+
+/* ---- 3-dot menu (and its submenus), sidebar and toolbar buttons -------- */
+#appMenu-new-tab-button2 { list-style-image: url("icons/new-tab.png") !important; }
+#appMenu-new-window-button2 { list-style-image: url("icons/new-window.png") !important; }
+#appMenu-new-zen-unsynced-window-button { list-style-image: url("icons/new-window.png") !important; }
+#appMenu-new-classic-window-button { list-style-image: url("icons/new-window.png") !important; }
+#appMenu-new-ai-window-button { list-style-image: url("icons/new-window.png") !important; }
+#appMenu-new-private-window-button2 { list-style-image: url("icons/private.png") !important; }
+#appMenu-history-button { list-style-image: url("icons/history.png") !important; }
+#appMenu-bookmarks-button { list-style-image: url("icons/bookmark.png") !important; }
+#appMenu-tab-groups-button { list-style-image: url("icons/tab-groups.png") !important; }
+#appMenu-downloads-button { list-style-image: url("icons/download.png") !important; }
+#appMenu-passwords-button { list-style-image: url("icons/password.png") !important; }
+#appMenu-extensions-themes-button { list-style-image: url("icons/extensions.png") !important; }
+#appMenu-unified-extensions-button { list-style-image: url("icons/extensions.png") !important; }
+#appMenu-print-button2 { list-style-image: url("icons/print.png") !important; }
+#appMenu-save-file-button2 { list-style-image: url("icons/save.png") !important; }
+#appMenu-translate-button { list-style-image: url("icons/translate.png") !important; }
+#appMenu-find-button2 { list-style-image: url("icons/search.png") !important; }
+#appMenu-zoomReduce-button2 { list-style-image: url("icons/minus.png") !important; }
+#appMenu-zoomEnlarge-button2 { list-style-image: url("icons/plus.png") !important; }
+#appMenu-fullscreen-button2 { list-style-image: url("icons/fullscreen.png") !important; }
+#appMenu-settings-button { list-style-image: url("icons/settings.png") !important; }
+#appMenu-more-button2 { list-style-image: url("icons/more.png") !important; }
+#appMenu-help-button2 { list-style-image: url("icons/help.png") !important; }
+#appMenu-quit-button2 { list-style-image: url("icons/quit.png") !important; }
+#PanelUI-menu-button { list-style-image: url("icons/more.png") !important; }
+#zen-toggle-compact-mode { list-style-image: url("icons/sidebar.png") !important; }
+#zen-expand-sidebar-button { list-style-image: url("icons/sidebar.png") !important; }
+#reload-button { list-style-image: url("icons/reload.png") !important; }
+#back-button { list-style-image: url("icons/back.png") !important; }
+#forward-button { list-style-image: url("icons/forward.png") !important; }
+#zen-create-new-button { list-style-image: url("icons/plus.png") !important; }
+#tabs-newtab-button { list-style-image: url("icons/plus.png") !important; }
+#vertical-tabs-newtab-button { list-style-image: url("icons/plus.png") !important; }
+#zen-site-data-icon-button { list-style-image: url("icons/tune.png") !important; }
+#downloads-button { list-style-image: url("icons/download.png") !important; }
+#unified-extensions-button { list-style-image: url("icons/extensions.png") !important; }
+#appMenuRecentlyClosedTabs { list-style-image: url("icons/undo.png") !important; }
+#appMenuRecentlyClosedWindows { list-style-image: url("icons/new-window.png") !important; }
+#appMenuSearchHistory { list-style-image: url("icons/search.png") !important; }
+#appMenu-restoreSession { list-style-image: url("icons/history.png") !important; }
+#appMenuClearRecentHistory { list-style-image: url("icons/delete.png") !important; }
+#PanelUI-historyMore { list-style-image: url("icons/history.png") !important; }
+#panelMenuBookmarkThisPage { list-style-image: url("icons/bookmark.png") !important; }
+#panelMenu_searchBookmarks { list-style-image: url("icons/search.png") !important; }
+#panelMenu_viewBookmarksToolbar { list-style-image: url("icons/list.png") !important; }
+#panelMenu_showAllBookmarks { list-style-image: url("icons/list.png") !important; }
+#appMenu-library-bookmarks-button { list-style-image: url("icons/bookmark.png") !important; }
+#appMenu-library-history-button { list-style-image: url("icons/history.png") !important; }
+#appMenu-library-downloads-button { list-style-image: url("icons/download.png") !important; }
+#appmenu-moreTools-button { list-style-image: url("icons/brush.png") !important; }
+#appmenu-abouttranslations-button { list-style-image: url("icons/translate.png") !important; }
+#appmenu-edit-pdf-button { list-style-image: url("icons/rename.png") !important; }
+[id$="menu_devToolbox"] { list-style-image: url("icons/inspect.png") !important; }
+[id$="menu_devtools_remotedebugging"] { list-style-image: url("icons/inspect.png") !important; }
+[id$="menu_browserToolbox"] { list-style-image: url("icons/wrench.png") !important; }
+[id$="menu_browserContentToolbox"] { list-style-image: url("icons/wrench.png") !important; }
+[id$="menu_browserConsole"] { list-style-image: url("icons/code.png") !important; }
+[id$="menu_responsiveUI"] { list-style-image: url("icons/mobile.png") !important; }
+[id$="menu_eyedropper"] { list-style-image: url("icons/eyedropper.png") !important; }
+[id$="menu_taskManager"] { list-style-image: url("icons/speed.png") !important; }
+[id$="menu_pageSource"] { list-style-image: url("icons/code.png") !important; }
+[id$="extensionsForDevelopers"] { list-style-image: url("icons/extensions.png") !important; }
+#appMenu_menu_openHelp { list-style-image: url("icons/help.png") !important; }
+#appMenu_feedbackPage { list-style-image: url("icons/chat.png") !important; }
+#appMenu_helpSafeMode { list-style-image: url("icons/wrench.png") !important; }
+#appMenu_troubleShooting { list-style-image: url("icons/wrench.png") !important; }
+#appMenu_help_reportBrokenSite { list-style-image: url("icons/flag.png") !important; }
+#appMenu_menu_HelpPopup_reportPhishingtoolmenu { list-style-image: url("icons/shield.png") !important; }
+#appMenu_helpPolicySupport { list-style-image: url("icons/shield.png") !important; }
+#appMenu_aboutName { list-style-image: url("icons/info.png") !important; }
+#appMenu_helpSwitchDevice { list-style-image: url("icons/mobile.png") !important; }
+#PanelUI-fxa-menu-get-firefox-mobile { list-style-image: url("icons/mobile.png") !important; }
+#PanelUI-fxa-menu-account-signout-button { list-style-image: url("icons/quit.png") !important; }
+#PanelUI-fxa-menu-monitor-button { list-style-image: url("icons/shield.png") !important; }
+#PanelUI-fxa-menu-relay-button { list-style-image: url("icons/shield.png") !important; }
+#PanelUI-fxa-menu-vpn-button { list-style-image: url("icons/shield.png") !important; }
+toolbarbutton[data-l10n-id="fxa-menu-manage-sync-settings"] { list-style-image: url("icons/settings.png") !important; }
+toolbarbutton[data-l10n-id="fxa-menu-add-device"] { list-style-image: url("icons/plus.png") !important; }
+toolbarbutton[data-l10n-id="fxa-menu-manage-devices"] { list-style-image: url("icons/devices.png") !important; }
+toolbarbutton[data-l10n-id="fxa-menu-device-missing"] { list-style-image: url("icons/help.png") !important; }
+:is(#appmenu-developer-tools-view, #PanelUI-developer-tools-view) toolbarbutton[key="key_toggleToolbox"] { list-style-image: url("icons/inspect.png") !important; }
+:is(#appmenu-developer-tools-view, #PanelUI-developer-tools-view) toolbarbutton[key="key_aboutProcesses"] { list-style-image: url("icons/speed.png") !important; }
+:is(#appmenu-developer-tools-view, #PanelUI-developer-tools-view) toolbarbutton[key="key_viewSource"] { list-style-image: url("icons/code.png") !important; }
+:is(#appmenu-developer-tools-view, #PanelUI-developer-tools-view) toolbarbutton[key="key_browserToolbox"] { list-style-image: url("icons/wrench.png") !important; }
+:is(#appmenu-developer-tools-view, #PanelUI-developer-tools-view) toolbarbutton[key="key_browserConsole"] { list-style-image: url("icons/terminal.png") !important; }
+:is(#appmenu-developer-tools-view, #PanelUI-developer-tools-view) toolbarbutton[key="key_responsiveDesignMode"] { list-style-image: url("icons/mobile.png") !important; }
+:is(#appmenu-developer-tools-view, #PanelUI-developer-tools-view) toolbarbutton[label="Remote Debugging"] { list-style-image: url("icons/devices.png") !important; }
+:is(#appmenu-developer-tools-view, #PanelUI-developer-tools-view) toolbarbutton[label="Eyedropper"] { list-style-image: url("icons/eyedropper.png") !important; }
+:is(#appmenu-developer-tools-view, #PanelUI-developer-tools-view) toolbarbutton[label="Extensions for Developers"] { list-style-image: url("icons/extensions.png") !important; }
+#zen-site-data-header-share { list-style-image: url("icons/share.png") !important; }
+#zen-site-data-header-screenshot { list-style-image: url("icons/screenshot.png") !important; }
+#zen-site-data-header-boost { list-style-image: url("icons/magic.png") !important; }
+#zen-site-data-header-bookmark { list-style-image: url("icons/bookmark.png") !important; }
+#zen-site-data-new-addon-button { list-style-image: url("icons/plus.png") !important; }
+#zen-site-data-actions { list-style-image: url("icons/more.png") !important; }
+#zen-site-data-reader-mode { list-style-image: url("icons/reader.png") !important; }
+#zen-site-data-security-info { list-style-image: url("icons/shield.png") !important; }
+#zen-site-data-security-info[identity="not-secure"] { list-style-image: url("icons/warning.png") !important; }
+#zen-site-data-security-info[identity="extension"] { list-style-image: url("icons/extensions.png") !important; }
+.tabbrowser-tab .tab-close-button { list-style-image: url("icons/close.png") !important; }
+#translations-button-icon { list-style-image: url("icons/translate.png") !important; }
+#zen-copy-current-url-button { list-style-image: url("icons/link.png") !important; }
+
+/* Show the icon slot on 3-dot menu items that normally have none
+   (Tab groups, Sign Out, Help items, More Tools items...) */
+:is(#appMenu-popup, #customizationui-widget-panel) .subviewbutton:is([id], [data-l10n-id]):not(#appMenu-fxa-label2, #PanelUI-fxa-menu-manage-account-button, .subviewbutton-back) > .toolbarbutton-icon {
+  display: flex !important;
+  width: var(--zm-icon-size) !important;
+  height: var(--zm-icon-size) !important;
+}
+
+/* Submenu header back arrow */
+.subviewbutton-back {
+  list-style-image: url("icons/back.png") !important;
+}
+
+/* Submenu arrows: the pack's chevrons */
+menupopup > menu::after {
+  background-image: url("icons/chevron-right.png") !important;
+  background-repeat: no-repeat !important;
+  background-position: center !important;
+  background-size: contain !important;
+  fill-opacity: 1 !important;
+  opacity: 0.8;
+}
+
+.subviewbutton-nav::after {
+  content: url("icons/chevron-right.png") !important;
+  width: var(--zm-icon-size);
+  height: var(--zm-icon-size);
+  opacity: 0.8;
+}
+
+.subviewbutton-nav-down::after {
+  content: url("icons/chevron-down.png") !important;
+}
+
+/* "Zoom" row: add an icon in front of the label */
+#appMenu-zoom-controls::before {
+  content: "";
+  width: var(--zm-icon-size);
+  height: var(--zm-icon-size);
+  margin-inline: 0 14px;
+  background: url("icons/zoom.png") center / contain no-repeat;
+  flex-shrink: 0;
+}
+
+#appMenu-zoom-controls > .toolbarbutton-text {
+  padding-inline-start: 0 !important;
+}
+
+
+/* ---- Secure sync -------------------------------------------------------- */
+/* "Sync is On" status icon */
+.fxa-menu-sync-status-icon {
+  list-style-image: url("icons/reload.png") !important;
+  content: url("icons/reload.png") !important;
+}
+
+/* "Sync <device> Now": Zen pads it as if it had no icon; give it one */
+#PanelUI-fxa-menu-syncnow-button::before {
+  content: "";
+  width: var(--zm-icon-size);
+  height: var(--zm-icon-size);
+  margin-inline-end: 14px;
+  background: url("icons/reload.png") center / contain no-repeat;
+  flex-shrink: 0;
+}
+
+#PanelUI-fxa-menu-syncnow-button > hbox {
+  padding-inline-start: 0 !important;
+}
+
+/* Browser tools items have no id; show their icon slot too */
+:is(#appmenu-developer-tools-view, #PanelUI-developer-tools-view) .subviewbutton > .toolbarbutton-icon {
+  display: flex !important;
+  width: var(--zm-icon-size) !important;
+  height: var(--zm-icon-size) !important;
+}
+
+/* ---- Search-bar sliders button ----------------------------------------- */
+#zen-site-data-icon-button image,
+#zen-site-data-icon-button:where([starred], [boosting]) image {
+  list-style-image: url("icons/tune.png") !important;
+}
+
+/* Zen never sizes these two icons (its own SVGs are 16px by nature), so the
+   72px PNGs showed at full size. Pin them to icon size. */
+#zen-site-data-icon-button image,
+#zen-site-data-actions > .toolbarbutton-icon,
+#translations-button-icon,
+#zen-copy-current-url-button image {
+  width: 16px !important;
+  height: 16px !important;
+  min-width: 16px !important;
+  min-height: 16px !important;
+  object-fit: contain !important;
+}
+
+/* ---- Library sidebar (Downloads / History / Spaces ...) ----------------- */
+/* Zen animates these from a 36-frame sprite strip; swap in one still icon */
+.zen-library-tab-icon-image,
+.empty-state-icon-image {
+  width: var(--zen-library-sprite-size) !important;
+  background-size: contain !important;
+  background-repeat: no-repeat !important;
+  background-position: center !important;
+  animation: none !important;
+  transform: none !important;
+  opacity: 0.75;
+}
+
+.zen-library-tab[active] .zen-library-tab-icon-image {
+  opacity: 1;
+}
+
+[data-section="history"] :is(.zen-library-tab-icon-image, .empty-state-icon-image) { background-image: url("icons/history.png") !important; }
+[data-section="downloads"] :is(.zen-library-tab-icon-image, .empty-state-icon-image) { background-image: url("icons/download.png") !important; }
+[data-section="boosts"] :is(.zen-library-tab-icon-image, .empty-state-icon-image) { background-image: url("icons/magic.png") !important; }
+[data-section="spaces"] :is(.zen-library-tab-icon-image, .empty-state-icon-image) { background-image: url("icons/spaces.png") !important; }
+[data-section="media"] :is(.zen-library-tab-icon-image, .empty-state-icon-image) { background-image: url("icons/media.png") !important; }
+[data-section="space-routing"] :is(.zen-library-tab-icon-image, .empty-state-icon-image) { background-image: url("icons/route.png") !important; }
+
+/* Search box and Filter button icons */
+.zen-library-search-box img { content: url("icons/search.png") !important; opacity: 0.8; }
+.zen-library-filter-button img { content: url("icons/tune.png") !important; opacity: 0.8; }
+
+/* Footer: close, customize, donate */
+#zen-library-footer toolbarbutton[data-l10n-id="library-footer-close-button"] > .toolbarbutton-icon { content: url("icons/back.png") !important; }
+#zen-library-footer toolbarbutton[data-l10n-id="library-footer-customize-button"] > .toolbarbutton-icon { content: url("icons/brush.png") !important; }
+#zen-library-footer toolbarbutton[data-l10n-id="library-footer-donate-button"] > .toolbarbutton-icon { content: url("icons/heart.png") !important; }
+
+/* ---- Copy-link button in the search bar ---------------------------------
+   Its id is #zen-copy-url-button and Zen sets the icon on the inner image */
+#zen-copy-url-button image {
+  list-style-image: url("icons/link.png") !important;
+  width: 16px !important;
+  height: 16px !important;
+  min-width: 16px !important;
+  min-height: 16px !important;
+  object-fit: contain !important;
+}

@@ -1,0 +1,18 @@
+/* ==========================================================================
+   Feature: transparent-newtab (on by default; install.sh --no-transparent-newtab)
+   The new tab / home page is see-through, so the wallpaper behind the
+   transparent window shows. Appended after the base newtab block, so it wins.
+   ========================================================================== */
+@-moz-document url-prefix("about:newtab"), url-prefix("about:home") {
+  :root {
+    --newtab-background-color: transparent !important;
+    background: transparent !important;
+  }
+
+  /* Transparent page */
+  html,
+  body {
+    background: transparent !important;
+    background-image: none !important;
+  }
+}

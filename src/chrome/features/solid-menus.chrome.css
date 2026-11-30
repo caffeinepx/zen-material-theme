@@ -1,0 +1,36 @@
+/* ==========================================================================
+   Feature: solid-menus (off by default; install.sh --solid-menus)
+   Menus, panels, the search-bar dropdown, the tab hover preview and tooltips
+   use the opaque surface instead of see-through glass. Appended after the
+   base rules (same selectors), so it wins.
+   ========================================================================== */
+:root,
+menupopup,
+panel {
+  --arrowpanel-background: var(--zm-surface-opaque) !important;
+  --panel-background-color: var(--zm-surface-opaque) !important;
+  --panel-background: var(--zm-surface-opaque) !important;
+  --menu-background-color: var(--zm-surface-opaque) !important;
+}
+
+menupopup::part(content),
+panel::part(content),
+.menupopup-arrowscrollbox {
+  background: var(--zm-surface-opaque) !important;
+}
+
+/* Search bar while focused / showing results */
+#urlbar:is([focused], [open], [popover-open], [breakout-extend]) .urlbar-background {
+  background: var(--zm-surface-opaque) !important;
+}
+
+/* Tab hover preview */
+#tab-preview-panel {
+  --panel-background: var(--zm-surface-opaque) !important;
+  --panel-background-color: var(--zm-surface-opaque) !important;
+}
+
+/* Tooltips */
+tooltip {
+  background: var(--zm-surface-opaque) !important;
+}

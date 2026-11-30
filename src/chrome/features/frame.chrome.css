@@ -1,0 +1,33 @@
+/* ==========================================================================
+   Feature: frame (on by default; install.sh --no-frame)
+   Frame around the whole browser
+   Zen leaves a small gap between the web page and the window edge. The
+   theme made it transparent; here it gets filled with the frame colour.
+   A wide shadow "spread" paints the band, so the page itself (and the
+   transparent new tab page) is untouched. The page area clips the band so it
+   can't spill over a pinned sidebar.
+   ========================================================================== */
+#zen-appcontent-wrapper {
+  overflow: clip !important;
+}
+
+:root:not([inDOMFullscreen="true"]):not([popup-window]):not([zen-no-padding="true"]) #tabbrowser-tabpanels .browserSidebarContainer:not(.zen-glance-overlay) {
+  border-radius: var(--zm-radius-frame) !important;
+  box-shadow:
+    0 0 0 1px var(--zm-edge),
+    0 0 0 64px var(--zm-frame) !important;
+}
+
+/* Split view: panes sit next to each other, so only fill half the gap
+   between them (a wide band would paint over the neighbouring page) */
+:root:not([inDOMFullscreen="true"]):not([popup-window]):not([zen-no-padding="true"]) #tabbrowser-tabpanels .browserSidebarContainer[is-zen-split="true"]:not(.zen-glance-overlay) {
+  box-shadow:
+    0 0 0 1px var(--zm-edge),
+    0 0 0 calc(var(--zen-element-separation) / 2 + 1px) var(--zm-frame) !important;
+}
+
+/* Pinned (always shown) sidebar sits on the same frame colour, so the frame
+   and sidebar read as one surface with the page as a rounded card in it */
+:root:not([zen-compact-mode="true"]):not([inDOMFullscreen="true"]) #navigator-toolbox {
+  background: var(--zm-frame) !important;
+}
