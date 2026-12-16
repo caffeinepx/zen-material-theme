@@ -301,6 +301,42 @@
 /* @icons-end */
 }
 
+/* Password manager. The add, edit and remove controls are <img>s that
+   Firefox never gives a size. The theme's PNGs are 72px, so the add button
+   and the remove icon grow to fit them. The pencil here is edit.svg, not
+   edit-outline.svg. */
+@-moz-document url-prefix("about:logins") {
+  img[src$="/plus.svg"],
+  img[src$="/edit.svg"],
+  img[src$="/check.svg"],
+  img[src$="/delete.svg"]:not(.warning-icon) {
+    box-sizing: content-box !important;
+    width: var(--zm-icon-size) !important;
+    height: var(--zm-icon-size) !important;
+    max-width: var(--zm-icon-size) !important;
+    max-height: var(--zm-icon-size) !important;
+    object-fit: contain !important;
+    flex: none !important;
+  }
+
+/* @icons-begin */
+  img[src$="/edit.svg"] { content: url("icons/rename.png") !important; }
+/* @icons-end */
+
+  /* Icon-only add button: a square the height of the search field,
+     with the plus centered. */
+  button.icon-button {
+    width: calc(var(--zm-icon-size) + 16px) !important;
+    height: calc(var(--zm-icon-size) + 16px) !important;
+    min-width: calc(var(--zm-icon-size) + 16px) !important;
+    min-height: calc(var(--zm-icon-size) + 16px) !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    justify-content: center !important;
+    align-items: center !important;
+  }
+}
+
 @-moz-document url-prefix("about:newtab"), url-prefix("about:home") {
   :root {
     color-scheme: dark !important;
