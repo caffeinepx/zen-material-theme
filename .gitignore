@@ -2,3 +2,7 @@ __pycache__/
 *.pyc
 /build/
 /dist/
+
+# Local notes for AI coding sessions (not published)
+AGENTS.md
+CLAUDE.md

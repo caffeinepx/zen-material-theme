@@ -432,6 +432,18 @@ zen-library ::selection {
     background: var(--zm-accent-hover) !important;
   }
 
+  /* Subdialog accept/cancel buttons (zen-buttons.css paints primary white) */
+  dialog::part(dialog-button) {
+    --button-background-color: var(--zm-fill) !important;
+    --button-background-color-hover: var(--zm-fill-hover) !important;
+    --button-background-color-active: var(--zm-fill-hover) !important;
+    --button-background-color-primary: var(--zm-accent) !important;
+    --button-background-color-primary-hover: var(--zm-accent-hover) !important;
+    --button-background-color-primary-active: var(--zm-accent-hover) !important;
+    --button-text-color: var(--zm-text) !important;
+    --button-text-color-primary: var(--zm-text) !important;
+  }
+
   ::selection {
     background: var(--zm-accent) !important;
     color: var(--zm-text) !important;
@@ -469,6 +481,15 @@ zen-library ::selection {
   .zen-settings-icon-button > img[src$="/settings.svg"] { content: url("icons/settings.png") !important; }
   .zen-settings-icon-button > img[src$="/trash.svg"] { content: url("icons/delete.png") !important; }
   img[src$="/close.svg"] { content: url("icons/close.png") !important; }
+
+  /* Download location folder (replaces dark Linux moz-icon://) */
+  #zen-settings-download-location[image^="moz-icon://"]::part(icon),
+  #zen-settings-download-folder > .menu-iconic-left > .menu-iconic-icon {
+    content: url("icons/download.png") !important;
+    width: var(--zm-icon-size) !important;
+    height: var(--zm-icon-size) !important;
+    object-fit: contain !important;
+  }
 /* @icons-end */
 }
 

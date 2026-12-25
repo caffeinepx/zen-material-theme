@@ -13,9 +13,17 @@
    theme's icons in the Settings / Add-ons side menus. The new tab page has
    its own styling further down, which wins where they overlap.
    ========================================================================== */
-@-moz-document url-prefix("about:"), url-prefix("chrome://browser/content/preferences"), url-prefix("chrome://mozapps/content/extensions") {
+@-moz-document url-prefix("about:"),
+  url-prefix("chrome://browser/content/preferences"),
+  url-prefix("chrome://mozapps/content/extensions"),
+  url-prefix("chrome://mozapps/content/preferences"),
+  url-prefix("chrome://mozapps/content/update"),
+  url-prefix("chrome://formautofill/content"),
+  url-prefix("chrome://pippki/content"),
+  url-prefix("chrome://global/content/print") {
   :root {
     color-scheme: dark !important;
+    accent-color: var(--zm-accent-bright) !important;
 
     /* page + cards */
     --background-color-canvas: var(--zm-page) !important;
@@ -100,6 +108,60 @@
     --page-nav-button-background-color-selected: var(--zm-accent) !important;
     --page-nav-button-text-color-selected: var(--zm-text) !important;
     --page-nav-button-indicator-background-color: var(--zm-accent-bright) !important;
+
+    /* info / warning banners (replace Firefox blue with theme tones) */
+    --background-color-information: color-mix(in srgb, var(--zm-accent) 45%, var(--zm-card)) !important;
+    --icon-color-information: var(--zm-accent-bright) !important;
+    --background-color-warning: color-mix(in srgb, var(--zm-accent) 75%, var(--zm-accent-bright)) !important;
+    --icon-color-warning: var(--zm-accent-light) !important;
+    --message-bar-background-color: color-mix(in srgb, var(--zm-accent) 45%, var(--zm-card)) !important;
+    --message-bar-background-color-warning: color-mix(in srgb, var(--zm-accent) 75%, var(--zm-accent-bright)) !important;
+    --message-bar-border-color: color-mix(in srgb, var(--zm-accent-bright) 35%, transparent) !important;
+    --message-bar-icon-color: var(--zm-accent-bright) !important;
+    --message-bar-border-radius: calc(var(--zm-radius-item) + 2px) !important;
+  }
+
+  moz-message-bar[type="warning"] {
+    --message-bar-border-color: color-mix(in srgb, var(--zm-accent-bright) 60%, transparent) !important;
+    --message-bar-icon-color: var(--zm-accent-light) !important;
+  }
+
+  /* Subdialog accept/cancel buttons: zen-buttons.css overrides
+     --button-background-color-primary on dialog::part(dialog-button) to #dddddd */
+  dialog::part(dialog-button) {
+    --button-background-color: var(--zm-fill) !important;
+    --button-background-color-hover: var(--zm-fill-hover) !important;
+    --button-background-color-active: var(--zm-fill-hover) !important;
+    --button-background-color-primary: var(--zm-accent) !important;
+    --button-background-color-primary-hover: var(--zm-accent-hover) !important;
+    --button-background-color-primary-active: var(--zm-accent-hover) !important;
+    --button-text-color: var(--zm-text) !important;
+    --button-text-color-primary: var(--zm-text) !important;
+  }
+
+  /* Popover menus (about:addons 3-dot menu, Downloads app dropdowns, new tab tiles) */
+  panel-list {
+    color-scheme: dark !important;
+    --panel-list-background-color: var(--zm-surface-opaque) !important;
+    --panel-list-text-color: var(--zm-text) !important;
+    --panel-list-border-color: var(--zm-edge) !important;
+    --panel-list-border-radius: var(--zm-radius-menu) !important;
+    --panel-list-box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45) !important;
+    --panel-list-padding-block: 8px !important;
+    --panel-item-button-border-radius: var(--zm-radius-item) !important;
+    --panel-item-button-margin: 1px 8px !important;
+    --panel-item-button-padding: 6px 12px !important;
+    --panel-item-button-padding-inline-start: calc(10px + var(--zm-icon-size) + 10px) !important;
+    --panel-menuitem-padding-inline: 10px !important;
+    --button-background-color-menu-hover: var(--zm-fill) !important;
+    --button-text-color-menu-hover: var(--zm-text) !important;
+    --button-background-color-menu-active: var(--zm-fill-hover) !important;
+    --button-text-color-menu-active: var(--zm-text) !important;
+    --button-background-color-selected: var(--zm-accent) !important;
+    --button-text-color-selected: var(--zm-text) !important;
+    --button-border-color-selected: transparent !important;
+    --panel-separator-color: var(--zm-separator) !important;
+    --panel-separator-padding: 6px 12px !important;
   }
 
   html, body {
@@ -120,6 +182,12 @@
   /* Find in Settings / search boxes */
   #searchInput, moz-input-search, .search-container input {
     --input-border-color: var(--zm-edge-strong) !important;
+  }
+
+  /* common-shared.css sets a background arrow on .back-button on top of
+     moz-button's own inner <img>, causing two overlapping arrows when themed */
+  moz-button.back-button {
+    background-image: none !important;
   }
 
 /* @icons-begin */
@@ -192,6 +260,32 @@
   img[src$="/category-accessibility.svg"] { content: url("icons/accessibility.png") !important; }
   img[src$="/quickactions.svg"] { content: url("icons/keyboard.png") !important; }
   img[src$="/category-themes.svg"] { content: url("icons/brush.png") !important; }
+  img[src$="/more.svg"] { content: url("icons/more.png") !important; }
+
+  /* Downloads folder input (replaces dark Linux moz-icon://) and Files & Applications actions */
+  input#input.with-icon[style*="moz-icon://"] {
+    --input-background-icon: url("icons/download.png") !important;
+    -moz-context-properties: none !important;
+  }
+  img[src$="/alwaysAsk.png"] { content: url("icons/help.png") !important; }
+  img[src$="/saveFile.png"],
+  img[src^="moz-icon://stock/document-save"] { content: url("icons/download.png") !important; }
+  img[src$="/application.png"],
+  img[src^="moz-icon://dummy.exe"] { content: url("icons/open.png") !important; }
+
+  /* panel-list menu item icons (about:addons 3-dot menu & Downloads app dropdowns).
+     Use :host(...) inside panel-item's shadow DOM so user rules reliably beat
+     aboutaddons.css ::part(button) rules without touching other items. */
+  :host([action="remove"]) button[part="button"] { background-image: url("icons/delete.png") !important; -moz-context-properties: none !important; }
+  :host([action="install-update"]) button[part="button"] { background-image: url("icons/download.png") !important; -moz-context-properties: none !important; }
+  :host([action="preferences"]) button[part="button"] { background-image: url("icons/settings.png") !important; -moz-context-properties: none !important; }
+  :host([action="report"]) button[part="button"] { background-image: url("icons/warning.png") !important; -moz-context-properties: none !important; }
+  :host([action="expand"]) button[part="button"] { background-image: url("icons/tune.png") !important; -moz-context-properties: none !important; }
+  :host([icon$="/alwaysAsk.png"]) button[part="button"] { background-image: url("icons/help.png") !important; -moz-context-properties: none !important; }
+  :host([icon$="/saveFile.png"]) button[part="button"],
+  :host([icon^="moz-icon://stock/document-save"]) button[part="button"] { background-image: url("icons/download.png") !important; -moz-context-properties: none !important; }
+  :host([icon$="/application.png"]) button[part="button"],
+  :host([icon^="moz-icon://dummy.exe"]) button[part="button"] { background-image: url("icons/open.png") !important; -moz-context-properties: none !important; }
 
   /* "Data synced across devices" list */
   .sync-engine-bookmarks :is(.checkbox-icon, .sync-engine-image), .sync-engine-bookmarks.sync-engine-image { list-style-image: url("icons/bookmark.png") !important; }
@@ -272,6 +366,11 @@
   moz-page-nav-button[iconsrc*="category-languages"] { --zm-nav-icon: url("icons/translate.png"); }
   moz-page-nav-button[iconsrc*="category-sitepermission"] { --zm-nav-icon: url("icons/shield.png"); }
   moz-page-nav-button[iconsrc*="highlights"] { --zm-nav-icon: url("icons/magic.png"); }
+  moz-page-nav-button[iconsrc*="open-tabs"] { --zm-nav-icon: url("icons/new-tab.png"); }
+  moz-page-nav-button[iconsrc*="view-recentlyclosed"] { --zm-nav-icon: url("icons/undo.png"); }
+  moz-page-nav-button[iconsrc*="synced-tabs"] { --zm-nav-icon: url("icons/devices.png"); }
+  moz-page-nav-button[iconsrc*="history.svg"] { --zm-nav-icon: url("icons/history.png"); }
+  moz-page-nav-button[iconsrc*="view-chats"] { --zm-nav-icon: url("icons/chat.png"); }
   moz-page-nav-button[iconsrc*="category-available"] { --zm-nav-icon: url("icons/download.png"); }
   moz-page-nav-button[iconsrc*="category-recent"] { --zm-nav-icon: url("icons/history.png"); }
   moz-page-nav-button[iconsrc*="icons/help.svg"] { --zm-nav-icon: url("icons/help.png"); }
@@ -635,20 +734,6 @@
   }
 /* @icons-end */
 
-  /* Tile right-click menu */
-  panel-list {
-    color-scheme: dark !important;
-    --panel-list-background-color: var(--zm-surface-solid) !important;
-    --panel-list-text-color: var(--zm-text) !important;
-    --panel-list-border-color: var(--zm-edge) !important;
-    --panel-list-border-radius: var(--zm-radius-menu) !important;
-    --button-background-color-menu-hover: var(--zm-fill) !important;
-    --button-text-color-menu-hover: var(--zm-text) !important;
-    --button-background-color-menu-active: var(--zm-fill-hover) !important;
-    --button-text-color-menu-active: var(--zm-text) !important;
-    --panel-separator-color: var(--zm-separator) !important;
-  }
-
   /* Add / edit shortcut dialog */
   .modalOverlayOuter:has(.topsite-form) {
     background: var(--zm-backdrop) !important;
@@ -713,4 +798,352 @@
     --button-text-color: var(--zm-text) !important;
     --button-text-color-hover: var(--zm-text) !important;
   }
+}
+
+/* ==========================================================================
+   about:firefoxview
+   firefoxview.css defines its own --newtab-* and --fxview-* tokens that
+   override the shared about: canvas/card colours with purple-grey and cyan.
+   ========================================================================== */
+@-moz-document url-prefix("about:firefoxview") {
+  :root {
+    --newtab-background-color: var(--zm-page) !important;
+    --newtab-background-color-secondary: var(--zm-card) !important;
+    --newtab-text-primary-color: var(--zm-text) !important;
+    --newtab-primary-action-background: var(--zm-accent-bright) !important;
+    --fxview-background-color: var(--zm-page) !important;
+    --fxview-background-color-secondary: var(--zm-card) !important;
+    --fxview-element-background-hover: var(--zm-fill) !important;
+    --fxview-element-background-active: var(--zm-fill-hover) !important;
+    --fxview-text-primary-color: var(--zm-text) !important;
+    --fxview-text-secondary-color: var(--zm-text-muted) !important;
+    --fxview-text-color-hover: var(--zm-text) !important;
+    --fxview-primary-action-background: var(--zm-accent-bright) !important;
+    --fxview-border: var(--zm-edge) !important;
+    --fxview-indicator-stroke-color-hover: var(--zm-edge-hover) !important;
+  }
+}
+
+/* ==========================================================================
+   about:checkerboard
+   Uses plain HTML controls without common.css.
+   ========================================================================== */
+@-moz-document url-prefix("about:checkerboard") {
+  button {
+    appearance: none !important;
+    background-color: var(--zm-fill) !important;
+    color: var(--zm-text) !important;
+    border: 1px solid var(--zm-edge) !important;
+    border-radius: var(--zm-radius-item) !important;
+    padding: 5px 12px !important;
+    cursor: pointer !important;
+    transition: background-color 100ms ease !important;
+  }
+
+  button:hover:not(:disabled) {
+    background-color: var(--zm-fill-hover) !important;
+    border-color: var(--zm-edge-strong) !important;
+  }
+
+  button:active:not(:disabled) {
+    background-color: var(--zm-accent) !important;
+  }
+
+  button:disabled {
+    color: var(--zm-text-disabled) !important;
+    opacity: 0.5 !important;
+  }
+
+  textarea,
+  #active,
+  #canvas {
+    background-color: var(--zm-card) !important;
+    color: var(--zm-text) !important;
+    border: 1px solid var(--zm-edge) !important;
+    border-radius: var(--zm-radius-item) !important;
+  }
+
+  table th,
+  table td {
+    border: 1px solid var(--zm-edge) !important;
+  }
+
+  hr {
+    border: none !important;
+    border-top: 1px solid var(--zm-separator) !important;
+  }
+}
+
+/* ==========================================================================
+   PDF viewer (PDF.js)
+   Matches any open PDF (about:pdf, file://, https://) via PDF.js's unique
+   root attribute without affecting regular websites.
+   ========================================================================== */
+html[mozdisallowselectionprint] {
+  color-scheme: dark !important;
+  accent-color: var(--zm-accent-bright) !important;
+
+  /* Shared Firefox design tokens consumed by PDF.js sub-components */
+  --background-color-canvas: var(--zm-page) !important;
+  --background-color-box: var(--zm-card) !important;
+  --background-color-box-info: var(--zm-card-hover) !important;
+  --text-color: var(--zm-text) !important;
+  --text-color-deemphasized: var(--zm-text-muted) !important;
+  --border-color-deemphasized: var(--zm-edge) !important;
+  --border-color-interactive: var(--zm-edge-strong) !important;
+  --link-color: var(--zm-accent-bright) !important;
+  --link-color-hover: var(--zm-link-hover) !important;
+
+  --main-color: var(--zm-text) !important;
+  --body-bg-color: var(--zm-page) !important;
+  --toolbar-bg-color: var(--zm-sidebar-solid) !important;
+  --toolbar-border-color: var(--zm-edge) !important;
+  --toolbar-box-shadow: 0 1px 0 var(--zm-edge) !important;
+  --sidebar-toolbar-bg-color: var(--zm-sidebar-solid) !important;
+  --sidebar-narrow-bg-color: var(--zm-surface) !important;
+  --toolbar-icon-bg-color: var(--zm-text) !important;
+  --toolbar-icon-hover-bg-color: var(--zm-text) !important;
+  --toolbar-icon-opacity: 0.9 !important;
+
+  --button-hover-color: var(--zm-fill) !important;
+  --button-hover-text-color: var(--zm-text) !important;
+  --toggled-btn-color: var(--zm-text) !important;
+  --toggled-btn-text-color: var(--zm-text) !important;
+  --toggled-btn-bg-color: var(--zm-accent) !important;
+  --toggled-hover-active-btn-color: var(--zm-accent-hover) !important;
+
+  --dropdown-btn-bg-color: var(--zm-fill) !important;
+  --dropdown-btn-border: 1px solid var(--zm-edge) !important;
+  --field-color: var(--zm-text) !important;
+  --field-bg-color: var(--zm-fill) !important;
+  --field-border-color: var(--zm-edge-strong) !important;
+
+  --doorhanger-bg-color: var(--zm-surface-opaque) !important;
+  --doorhanger-border-color: var(--zm-edge) !important;
+  --doorhanger-hover-color: var(--zm-text) !important;
+  --doorhanger-separator-color: var(--zm-separator) !important;
+  --separator-color: var(--zm-separator) !important;
+
+  --progressBar-color: var(--zm-accent-bright) !important;
+  --progressBar-bg-color: var(--zm-card) !important;
+  --progressBar-blend-color: var(--zm-accent) !important;
+
+  --button-primary-bg-color: var(--zm-accent) !important;
+  --button-primary-hover-bg-color: var(--zm-accent-hover) !important;
+  --button-primary-active-bg-color: var(--zm-accent-hover) !important;
+  --button-primary-fg-color: var(--zm-text) !important;
+  --button-secondary-bg-color: var(--zm-fill) !important;
+  --button-secondary-hover-bg-color: var(--zm-fill-hover) !important;
+  --button-secondary-active-bg-color: var(--zm-fill-hover) !important;
+  --button-secondary-fg-color: var(--zm-text) !important;
+  --color-accent-primary: var(--zm-accent-bright) !important;
+  --focus-outline-color: var(--zm-accent-bright) !important;
+  --selected-outline-color: var(--zm-accent-bright) !important;
+  --swatch-border-color: var(--zm-edge-strong) !important;
+
+  ::selection {
+    background-color: var(--zm-accent) !important;
+    color: var(--zm-text) !important;
+  }
+
+  a {
+    color: var(--zm-accent-bright) !important;
+  }
+
+  a:hover {
+    color: var(--zm-link-hover) !important;
+  }
+
+  /* Floating sidebar (#viewsManager) */
+  #viewsManager {
+    --sidebar-bg-color: var(--zm-surface-opaque) !important;
+    --header-bg: var(--zm-sidebar-solid) !important;
+    --views-text-color: var(--zm-text) !important;
+    --button-bg: var(--zm-fill) !important;
+    --button-hover-bg: var(--zm-fill-hover) !important;
+    --button-active-bg: var(--zm-fill-hover) !important;
+    --button-focus-outline-color: var(--zm-accent-bright) !important;
+    --indicator-color: var(--zm-accent-bright) !important;
+    --status-actions-bg: var(--zm-card) !important;
+    --status-undo-bg: color-mix(in srgb, var(--zm-accent) 40%, transparent) !important;
+    --image-border-color: var(--zm-card) !important;
+    --image-hover-border-color: var(--zm-edge-hover) !important;
+    --image-current-border-color: var(--zm-accent-bright) !important;
+    --image-page-number-bg: var(--zm-surface-solid) !important;
+    --image-current-page-number-bg: var(--zm-accent-bright) !important;
+    --image-current-page-number-fg: var(--zm-page) !important;
+    border: 1px solid var(--zm-edge) !important;
+    border-radius: var(--zm-radius-menu) !important;
+    overflow: hidden !important;
+  }
+
+  /* #viewsManager dropdown menus (Pages selector & Manage menu) */
+  .menu {
+    --menu-bg: var(--zm-surface-opaque) !important;
+    --menu-border-color: var(--zm-edge) !important;
+    --menu-text-color: var(--zm-text) !important;
+    --menuitem-hover-bg: var(--zm-fill) !important;
+    --menuitem-active-bg: var(--zm-fill-hover) !important;
+    --menuitem-border-radius: var(--zm-radius-item) !important;
+    --menuitem-focus-outline-color: var(--zm-accent-bright) !important;
+    border-radius: var(--zm-radius-menu) !important;
+    padding: 6px !important;
+  }
+
+  /* Comments sidebar & Add comment dialog */
+  #editorCommentsSidebar {
+    --comment-count-bg-color: var(--zm-accent) !important;
+    --comment-bg-color: var(--zm-card) !important;
+    --comment-hover-bg-color: var(--zm-card-hover) !important;
+    --comment-active-bg-color: var(--zm-fill-hover) !important;
+    --comment-border-color: var(--zm-edge) !important;
+    --comment-fg-color: var(--zm-text) !important;
+    --comment-date-fg-color: var(--zm-text-muted) !important;
+    --button-comment-color: var(--zm-text) !important;
+    --button-comment-hover-bg: var(--zm-fill) !important;
+    --button-comment-active-bg: var(--zm-fill-hover) !important;
+    background-color: var(--zm-surface-opaque) !important;
+    border: 1px solid var(--zm-edge) !important;
+    border-radius: var(--zm-radius-menu) !important;
+  }
+
+  #editorCommentsSidebar .sidebarComment,
+  #editorCommentsSidebar .noComments,
+  #editorCommentsSidebar [class*="empty"] {
+    background-color: var(--zm-card) !important;
+    border-color: var(--zm-edge) !important;
+    border-radius: var(--zm-radius-item) !important;
+    color: var(--zm-text) !important;
+  }
+
+  .dialog,
+  dialog {
+    background-color: var(--zm-surface-opaque) !important;
+    color: var(--zm-text) !important;
+    border: 1px solid var(--zm-edge) !important;
+    border-radius: var(--zm-radius-menu) !important;
+  }
+
+  #commentManagerTextInput,
+  dialog textarea,
+  dialog input:not([type="checkbox"]):not([type="radio"]):not([type="range"]) {
+    background-color: var(--zm-card) !important;
+    color: var(--zm-text) !important;
+    border: 1px solid var(--zm-edge-strong) !important;
+    border-radius: var(--zm-radius-field) !important;
+    caret-color: var(--zm-accent-bright) !important;
+  }
+
+  #commentManagerTextInput:focus,
+  dialog textarea:focus,
+  dialog input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):focus {
+    border-color: var(--zm-accent-bright) !important;
+    outline: none !important;
+  }
+
+  /* Rounded Material buttons, inputs, dropdowns, doorhangers */
+  .toolbarButton,
+  .secondaryToolbarButton,
+  .dropdownToolbarButton,
+  .toolbarField,
+  .viewsManagerButton,
+  .primaryButton,
+  .secondaryButton {
+    border-radius: var(--zm-radius-item) !important;
+  }
+
+  .toolbarField:focus {
+    border-color: var(--zm-accent-bright) !important;
+    outline: 1.5px solid var(--zm-accent-bright) !important;
+    outline-offset: -1px !important;
+  }
+
+  /* Prevent the inner <select> from drawing square corners behind the rounded box */
+  .dropdownToolbarButton {
+    overflow: hidden !important;
+  }
+
+  .dropdownToolbarButton > select {
+    background-color: transparent !important;
+    border-radius: inherit !important;
+  }
+
+  .doorHanger,
+  .doorHangerRight,
+  .menuContainer,
+  .editorParamsToolbar,
+  #findbar,
+  #secondaryToolbar {
+    border-radius: var(--zm-radius-menu) !important;
+    border-color: var(--zm-edge) !important;
+    background-color: var(--zm-surface-opaque) !important;
+  }
+
+  /* Hide the detached legacy arrow tip on rounded Marble popovers */
+  .doorHanger::before,
+  .doorHanger::after,
+  .doorHangerRight::before,
+  .doorHangerRight::after {
+    display: none !important;
+  }
+
+  /* Range sliders (Thickness, Opacity): filled track follows theme accent */
+  input[type="range"]::-moz-range-track {
+    background-color: var(--zm-fill-hover) !important;
+    border-radius: var(--zm-radius-pill) !important;
+  }
+
+  input[type="range"]::-moz-range-progress {
+    background-color: var(--zm-accent-bright) !important;
+    border-radius: var(--zm-radius-pill) !important;
+  }
+
+  input[type="range"]::-moz-range-thumb {
+    background-color: var(--zm-text) !important;
+    border: 2px solid var(--zm-accent-bright) !important;
+  }
+
+  #editorUndoBar {
+    --message-bar-bg-color: color-mix(in srgb, var(--zm-accent) 45%, var(--zm-card)) !important;
+    --message-bar-icon-color: var(--zm-accent-bright) !important;
+    --message-bar-border-color: color-mix(in srgb, var(--zm-accent-bright) 35%, transparent) !important;
+    border-radius: var(--zm-radius-item) !important;
+  }
+
+/* @icons-begin */
+  /* Embedded as data URIs by build.py so they load on https:// PDFs too */
+  --toolbarButton-viewsManagerToggle-icon: url("{{ICON_DATA_URI:sidebar}}") !important;
+  --toolbarButton-secondaryToolbarToggle-icon: url("{{ICON_DATA_URI:chevron-right}}") !important;
+  --toolbarButton-pageUp-icon: url("{{ICON_DATA_URI:arrow-up}}") !important;
+  --toolbarButton-pageDown-icon: url("{{ICON_DATA_URI:arrow-down}}") !important;
+  --toolbarButton-zoomOut-icon: url("{{ICON_DATA_URI:minus}}") !important;
+  --toolbarButton-zoomIn-icon: url("{{ICON_DATA_URI:plus}}") !important;
+  --toolbarButton-presentationMode-icon: url("{{ICON_DATA_URI:fullscreen}}") !important;
+  --toolbarButton-print-icon: url("{{ICON_DATA_URI:print}}") !important;
+  --toolbarButton-download-icon: url("{{ICON_DATA_URI:download}}") !important;
+  --toolbarButton-bookmark-icon: url("{{ICON_DATA_URI:bookmark}}") !important;
+  --toolbarButton-search-icon: url("{{ICON_DATA_URI:search}}") !important;
+  --toolbarButton-menuArrow-icon: url("{{ICON_DATA_URI:chevron-down}}") !important;
+  --toolbarButton-editorComment-icon: url("{{ICON_DATA_URI:chat}}") !important;
+  --toolbarButton-editorFreeText-icon: url("{{ICON_DATA_URI:text-scan}}") !important;
+  --toolbarButton-editorHighlight-icon: url("{{ICON_DATA_URI:brush}}") !important;
+  --toolbarButton-editorInk-icon: url("{{ICON_DATA_URI:rename}}") !important;
+  --toolbarButton-editorStamp-icon: url("{{ICON_DATA_URI:media}}") !important;
+  --toolbarButton-viewThumbnail-icon: url("{{ICON_DATA_URI:spaces}}") !important;
+  --toolbarButton-viewOutline-icon: url("{{ICON_DATA_URI:list}}") !important;
+  --secondaryToolbarButton-documentProperties-icon: url("{{ICON_DATA_URI:info}}") !important;
+  --findbarButton-previous-icon: url("{{ICON_DATA_URI:arrow-up}}") !important;
+  --findbarButton-next-icon: url("{{ICON_DATA_URI:arrow-down}}") !important;
+  --comment-close-button-icon: url("{{ICON_DATA_URI:close}}") !important;
+
+  #viewsManager {
+    --views-manager-button-icon: url("{{ICON_DATA_URI:spaces}}") !important;
+    --views-manager-button-arrow-icon: url("{{ICON_DATA_URI:chevron-down}}") !important;
+    --views-manager-add-file-button-icon: url("{{ICON_DATA_URI:plus}}") !important;
+    --manage-button-icon: url("{{ICON_DATA_URI:chevron-down}}") !important;
+    --close-button-icon: url("{{ICON_DATA_URI:close}}") !important;
+    --menuitem-thumbnailsView-icon: url("{{ICON_DATA_URI:spaces}}") !important;
+    --menuitem-outlinesView-icon: url("{{ICON_DATA_URI:list}}") !important;
+  }
+/* @icons-end */
 }

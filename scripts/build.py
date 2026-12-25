@@ -45,6 +45,7 @@ ICONS_END = "/* @icons-end */"
 ICONS_IMPORT_RE = re.compile(r'^\s*@import\s+url\(\s*["\']?icons\.css["\']?\s*\)\s*;?\s*$')
 IMPORT_RE = re.compile(r'^\s*@import\b')
 PENCIL_PLACEHOLDER = "{{PENCIL_DATA_URI}}"
+ICON_DATA_URI_RE = re.compile(r"\{\{ICON_DATA_URI:([A-Za-z0-9_.-]+)\}\}")
 ICON_REF_RE = re.compile(r'icons/([A-Za-z0-9_.-]+\.png)')
 
 
@@ -89,11 +90,15 @@ def tint_icons(pack, hex_color, out_dir):
     return [p.name for p in pngs]
 
 
-def pencil_data_uri(rename_png):
-    data = run_magick([str(rename_png), "-resize", "40x40", "PNG32:-"])
+def icon_data_uri(png_path, size=32):
+    data = run_magick([str(png_path), "-resize", f"{size}x{size}", "PNG32:-"])
     if not data.startswith(b"\x89PNG"):
-        raise BuildError("magick did not produce a PNG for the pencil icon")
+        raise BuildError(f"magick did not produce a PNG for {png_path.name}")
     return "data:image/png;base64," + base64.b64encode(data).decode("ascii")
+
+
+def pencil_data_uri(rename_png):
+    return icon_data_uri(rename_png, size=40)
 
 
 def strip_icon_regions(text, name):
@@ -242,24 +247,37 @@ def build(args):
     written.append("palette.css")
 
     pencil = None
+    data_uri_cache = {}
     if pack != "zen":
         names = tint_icons(pack, icon_hex, out / "icons")
         written += [f"icons/{n}" for n in names]
         shutil.copyfile(SRC_CHROME / "icons.css", out / "icons.css")
         written.append("icons.css")
 
+    def replace_icon_data_uri(match):
+        icon_name = match.group(1)
+        if icon_name not in data_uri_cache:
+            png = out / "icons" / f"{icon_name}.png"
+            if not png.is_file():
+                raise BuildError(f"icons/{icon_name}.png is missing, cannot embed data URI")
+            data_uri_cache[icon_name] = icon_data_uri(png, size=32)
+        return data_uri_cache[icon_name]
+
     templates = {"userChrome.css": "chrome", "userContent.css": "content"}
     for name, kind in templates.items():
         text = append_features(read_template(name), kind, features)
         if pack == "zen":
             text = strip_icon_regions(text, name)
-        elif PENCIL_PLACEHOLDER in text:
-            if pencil is None:
-                rename = out / "icons" / "rename.png"
-                if not rename.is_file():
-                    raise BuildError("icons/rename.png is missing, cannot build the pencil icon")
-                pencil = pencil_data_uri(rename)
-            text = text.replace(PENCIL_PLACEHOLDER, pencil)
+        else:
+            if PENCIL_PLACEHOLDER in text:
+                if pencil is None:
+                    rename = out / "icons" / "rename.png"
+                    if not rename.is_file():
+                        raise BuildError("icons/rename.png is missing, cannot build the pencil icon")
+                    pencil = pencil_data_uri(rename)
+                text = text.replace(PENCIL_PLACEHOLDER, pencil)
+            if ICON_DATA_URI_RE.search(text):
+                text = ICON_DATA_URI_RE.sub(replace_icon_data_uri, text)
         text = insert_after_imports(text, make_header(name, options, pack, features))
         (out / name).write_text(text, encoding="utf-8")
         written.append(name)
