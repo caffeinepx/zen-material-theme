@@ -439,7 +439,10 @@ zen-library ::selection {
 
 /* @icons-begin */
   /* Category icons */
-  .zen-settings-category > img {
+  .zen-settings-category > img,
+  #zen-settings-filter-box > img,
+  #zen-settings-shortcuts-search-box > img,
+  .zen-settings-icon-button > img {
     object-fit: contain !important;
   }
   .zen-settings-category[data-pane="general"] > img { content: url("icons/settings.png") !important; }
@@ -450,15 +453,21 @@ zen-library ::selection {
   .zen-settings-category[data-pane="search"] > img { content: url("icons/search.png") !important; }
   .zen-settings-category[data-pane="language"] > img { content: url("icons/translate.png") !important; }
   .zen-settings-category[data-pane="shortcuts"] > img { content: url("icons/keyboard.png") !important; }
+  .zen-settings-category[data-pane="integrations"] > img { content: url("icons/magic.png") !important; }
   .zen-settings-category[data-pane="advanced"] > img { content: url("icons/tune.png") !important; }
   .zen-settings-category[data-action="open-privacy-settings"] > img { content: url("icons/lock.png") !important; }
+  .zen-settings-category[data-action="open-passwords-settings"] > img { content: url("icons/password.png") !important; }
+  .zen-settings-category[data-action="open-permissions-settings"] > img { content: url("icons/tune.png") !important; }
   .zen-settings-category[data-action="open-accessibility-settings"] > img { content: url("icons/accessibility.png") !important; }
   .zen-settings-category[data-action="open-mods"] > img { content: url("icons/brush.png") !important; }
   .zen-settings-category[data-action="open-more-settings"] > img { content: url("icons/more.png") !important; }
   .zen-settings-category[data-action="open-donate"] > img { content: url("icons/heart.png") !important; }
   .zen-settings-category[data-action="open-about"] > img { content: url("icons/info.png") !important; }
 
-  /* Dialog close button */
+  /* Filter / shortcuts search boxes, inline action buttons, dialog close */
+  img[src$="/search-glass.svg"] { content: url("icons/search.png") !important; }
+  .zen-settings-icon-button > img[src$="/settings.svg"] { content: url("icons/settings.png") !important; }
+  .zen-settings-icon-button > img[src$="/trash.svg"] { content: url("icons/delete.png") !important; }
   img[src$="/close.svg"] { content: url("icons/close.png") !important; }
 /* @icons-end */
 }

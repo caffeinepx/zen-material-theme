@@ -275,6 +275,7 @@
   moz-page-nav-button[iconsrc*="category-available"] { --zm-nav-icon: url("icons/download.png"); }
   moz-page-nav-button[iconsrc*="category-recent"] { --zm-nav-icon: url("icons/history.png"); }
   moz-page-nav-button[iconsrc*="icons/help.svg"] { --zm-nav-icon: url("icons/help.png"); }
+  moz-page-nav-button#category-zen-settings { --zm-nav-icon: url("icons/settings.png"); }
   moz-page-nav-button#category-general { --zm-nav-icon: url("icons/settings.png"); }
   moz-page-nav-button#category-zen-looks { --zm-nav-icon: url("icons/palette.png"); }
   moz-page-nav-button#category-zen-tabs-management { --zm-nav-icon: url("icons/new-window.png"); }
@@ -335,6 +336,89 @@
     justify-content: center !important;
     align-items: center !important;
   }
+
+  /* 3-dot menu button and popover (styled like GNOME Marble popovers) */
+  .menu-button {
+    border-radius: var(--zm-radius-pill) !important;
+    background-color: transparent !important;
+    border: none !important;
+  }
+
+  .menu-button:hover {
+    background-color: var(--zm-fill) !important;
+  }
+
+  .menu-button:active {
+    background-color: var(--zm-fill-hover) !important;
+  }
+
+  ul.menu[role="menu"] {
+    margin-top: 6px !important;
+    padding: 8px !important;
+    gap: 2px !important;
+    background-color: var(--zm-surface-opaque) !important;
+    color: var(--zm-text) !important;
+    border: 1px solid var(--zm-edge) !important;
+    border-radius: var(--zm-radius-menu) !important;
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45) !important;
+  }
+
+  .menuitem-button {
+    color: var(--zm-text) !important;
+    background-color: transparent !important;
+    border-radius: var(--zm-radius-item) !important;
+    padding-block: 8px !important;
+    padding-inline: calc(10px + var(--zm-icon-size) + 10px) 14px !important;
+    background-position: 10px center !important;
+    background-size: var(--zm-icon-size) !important;
+    transition: background-color 100ms ease !important;
+  }
+
+  .menuitem-button:dir(rtl) {
+    background-position-x: right 10px !important;
+  }
+
+  .menuitem-button:not(:disabled):hover {
+    background-color: var(--zm-fill) !important;
+    box-shadow: inset 0 0 0 1px var(--zm-fill-edge) !important;
+    color: var(--zm-text) !important;
+  }
+
+  .menuitem-button:not(:disabled):active {
+    background-color: var(--zm-fill-hover) !important;
+    color: var(--zm-text) !important;
+  }
+
+  .menuitem-button:disabled {
+    color: var(--zm-text-disabled) !important;
+    opacity: 0.45 !important;
+  }
+
+  .menuitem-separator {
+    border: none !important;
+    border-block-start: 1px solid var(--zm-separator) !important;
+    margin-block: 6px !important;
+    margin-inline: 4px !important;
+    width: auto !important;
+  }
+
+/* @icons-begin */
+  .menu-button {
+    background-image: url("icons/more.png") !important;
+    background-size: var(--zm-icon-size) !important;
+    -moz-context-properties: none !important;
+  }
+
+  .menuitem-button {
+    -moz-context-properties: none !important;
+  }
+  .menuitem-import-browser { background-image: url("icons/download.png") !important; }
+  .menuitem-import-file { background-image: url("icons/download.png") !important; }
+  .menuitem-export { background-image: url("icons/save.png") !important; }
+  .menuitem-remove-all-logins { background-image: url("icons/delete.png") !important; }
+  .menuitem-preferences { background-image: url("icons/settings.png") !important; }
+  .menuitem-help { background-image: url("icons/help.png") !important; }
+/* @icons-end */
 }
 
 @-moz-document url-prefix("about:newtab"), url-prefix("about:home") {
