@@ -63,6 +63,7 @@ from pathlib import Path
 DEFAULT_SEED = "#d7a542"
 DEFAULT_MENU_OPACITY = 74
 DEFAULT_SIDEBAR_OPACITY = 70
+DEFAULT_FRAME_OPACITY = 100
 DEFAULT_RADIUS = "default"
 DEFAULT_PRESET = "marble-yellow"
 DELTA_E_LIMIT = 3.0
@@ -104,7 +105,7 @@ ROLES = [
     ("--zm-text-muted", "copy", ("--zm-text", 0.67)),
     ("--zm-text-disabled", "copy", ("--zm-text", 0.38)),
     ("--zm-page", "tone", (0.215, 0.126, None)),
-    ("--zm-frame", "copy", ("--zm-page", None)),
+    ("--zm-frame", "frame_alpha", ()),
     ("--zm-sidebar-solid", "tone", (0.197, 0.110, None)),
     ("--zm-card", "tone", (0.250, 0.151, None)),
     ("--zm-card-hover", "tone", (0.280, 0.164, None)),
@@ -375,7 +376,8 @@ def _check_opacity(value, name):
     return float(value) / 100.0
 
 
-def compute_role_colors(seed_rgb, menu_alpha, sidebar_alpha, icon_rgb=None):
+def compute_role_colors(seed_rgb, menu_alpha, sidebar_alpha, icon_rgb=None,
+                        frame_alpha=1.0):
     """Evaluate ROLES -> {var: (r, g, b, alpha or None)}."""
     seed = seed_lch(seed_rgb)
     out = {}
@@ -397,6 +399,9 @@ def compute_role_colors(seed_rgb, menu_alpha, sidebar_alpha, icon_rgb=None):
         elif kind == "alpha":
             alpha = menu_alpha if params[0] == "menu" else sidebar_alpha
             out[var] = out["--zm-surface-opaque"][:3] + (alpha,)
+        elif kind == "frame_alpha":
+            alpha = None if frame_alpha >= 1.0 else frame_alpha
+            out[var] = out["--zm-page"][:3] + (alpha,)
         elif kind == "icon":
             rgb = tuple(icon_rgb) if icon_rgb else out["--zm-text"][:3]
             out[var] = rgb + (None,)
@@ -407,13 +412,15 @@ def compute_role_colors(seed_rgb, menu_alpha, sidebar_alpha, icon_rgb=None):
 
 def build_palette(seed=DEFAULT_SEED, menu_opacity=DEFAULT_MENU_OPACITY,
                   sidebar_opacity=DEFAULT_SIDEBAR_OPACITY, radius=DEFAULT_RADIUS,
-                  icon_color=None, overrides=None):
+                  icon_color=None, overrides=None,
+                  frame_opacity=DEFAULT_FRAME_OPACITY):
     """Build the full palette.
 
     seed / icon_color: hex strings (with or without '#', 3 or 6 digits) or
-    (r, g, b) tuples. menu_opacity / sidebar_opacity: 0-100. radius:
-    'compact' | 'default' | 'round'. overrides: optional {var: css value}
-    applied last (a non-colour value is passed through verbatim).
+    (r, g, b) tuples. menu_opacity / sidebar_opacity / frame_opacity: 0-100.
+    radius: 'compact' | 'default' | 'round'. overrides: optional
+    {var: css value} applied last (a non-colour value is passed through
+    verbatim).
 
     Returns {"--zm-name": "css value"} with every contract variable.
     Raises ValueError on bad input.
@@ -429,6 +436,7 @@ def build_palette(seed=DEFAULT_SEED, menu_opacity=DEFAULT_MENU_OPACITY,
         _check_opacity(menu_opacity, "menu opacity"),
         _check_opacity(sidebar_opacity, "sidebar opacity"),
         icon_rgb,
+        _check_opacity(frame_opacity, "frame opacity"),
     )
     palette = {var: css_color(rgba[:3], rgba[3]) for var, rgba in colors.items()}
     for var, sizes in RADII.items():
@@ -499,7 +507,8 @@ def load_preset(name, presets_dir=None):
 
 
 def resolve_options(preset=None, seed=None, menu_opacity=None, sidebar_opacity=None,
-                    radius=None, icon_color=None, presets_dir=None):
+                    radius=None, icon_color=None, presets_dir=None,
+                    frame_opacity=None):
     """Merge a preset with explicit options; explicit (non-None) values win.
 
     With neither preset nor seed, the default preset (marble-yellow) is used
@@ -526,6 +535,7 @@ def resolve_options(preset=None, seed=None, menu_opacity=None, sidebar_opacity=N
         "seed": pick(seed, "seed", DEFAULT_SEED),
         "menu_opacity": pick(menu_opacity, "menu_opacity", DEFAULT_MENU_OPACITY),
         "sidebar_opacity": pick(sidebar_opacity, "sidebar_opacity", DEFAULT_SIDEBAR_OPACITY),
+        "frame_opacity": pick(frame_opacity, "frame_opacity", DEFAULT_FRAME_OPACITY),
         "radius": pick(radius, "radius", DEFAULT_RADIUS),
         "icon_color": pick(icon_color, "icon_color", None),
         "overrides": dict(data.get("overrides", {})),
@@ -534,7 +544,7 @@ def resolve_options(preset=None, seed=None, menu_opacity=None, sidebar_opacity=N
 
 def build_kwargs(options):
     """Keep only the build_palette() keyword arguments from resolve_options()."""
-    keys = ("seed", "menu_opacity", "sidebar_opacity", "radius", "icon_color", "overrides")
+    keys = ("seed", "menu_opacity", "sidebar_opacity", "frame_opacity", "radius", "icon_color", "overrides")
     return {k: options[k] for k in keys if k in options}
 
 
@@ -566,6 +576,7 @@ def render_css(palette, meta=None):
         f" * seed: {_comment_safe(seed)}",
         f" * menu opacity: {meta.get('menu_opacity', DEFAULT_MENU_OPACITY)}"
         f"  sidebar opacity: {meta.get('sidebar_opacity', DEFAULT_SIDEBAR_OPACITY)}"
+        f"  frame opacity: {meta.get('frame_opacity', DEFAULT_FRAME_OPACITY)}"
         f"  radius: {_comment_safe(meta.get('radius', DEFAULT_RADIUS))}",
         f" * icon colour: {_comment_safe(meta.get('icon_color') or 'text colour')}",
     ]
@@ -699,6 +710,8 @@ def make_parser():
                    help=f"glass menu opacity 0-100 (default {DEFAULT_MENU_OPACITY})")
     p.add_argument("--sidebar-opacity", type=_opacity_arg,
                    help=f"floating sidebar opacity 0-100 (default {DEFAULT_SIDEBAR_OPACITY})")
+    p.add_argument("--frame-opacity", type=_opacity_arg,
+                   help=f"frame and docked sidebar opacity 0-100 (default {DEFAULT_FRAME_OPACITY})")
     p.add_argument("--radius", choices=RADIUS_CHOICES,
                    help=f"corner radius set (default {DEFAULT_RADIUS})")
     p.add_argument("--icon-color", type=_hex_arg,
@@ -732,7 +745,7 @@ def main(argv=None):
     try:
         options = resolve_options(args.preset, args.seed, args.menu_opacity,
                                   args.sidebar_opacity, args.radius, args.icon_color,
-                                  args.presets_dir)
+                                  args.presets_dir, frame_opacity=args.frame_opacity)
         palette = build_palette(**build_kwargs(options))
     except ValueError as exc:
         parser.error(str(exc))

@@ -19,7 +19,7 @@ The table maps each variable to today's Marble literal. With the default seed `#
 | `--zm-text-muted` | `rgba(251,245,234,.67)` | descriptions, shortcuts |
 | `--zm-text-disabled` | `rgba(251,245,234,.38)` | disabled items |
 | `--zm-page` | `rgb(29,25,17)` | frame around browser, about: page bg, settings-window main bg |
-| `--zm-frame` | = `--zm-page` | frame band (separate var so it can be tuned) |
+| `--zm-frame` | = `--zm-page` | frame band & docked sidebar (alpha = `--frame-opacity`, default 100) |
 | `--zm-sidebar-solid` | `rgb(24,21,14)` | settings-window sidebar |
 | `--zm-card` | `rgb(38,33,23)` | about: cards, settings cards |
 | `--zm-card-hover` | `rgb(46,40,29)` | card hover, table header |

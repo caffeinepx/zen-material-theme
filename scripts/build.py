@@ -229,8 +229,8 @@ def build(args):
     try:
         options = palette.resolve_options(
             preset=args.preset, seed=args.seed, menu_opacity=args.menu_opacity,
-            sidebar_opacity=args.sidebar_opacity, radius=args.radius,
-            icon_color=args.icon_color)
+            sidebar_opacity=args.sidebar_opacity, frame_opacity=args.frame_opacity,
+            radius=args.radius, icon_color=args.icon_color)
         pal = palette.build_palette(**palette.build_kwargs(options))
     except ValueError as exc:
         raise BuildError(str(exc)) from exc
@@ -299,6 +299,7 @@ def build(args):
             "icon_hex": icon_hex,
             "menu_opacity": options["menu_opacity"],
             "sidebar_opacity": options["sidebar_opacity"],
+            "frame_opacity": options["frame_opacity"],
             "radius": options["radius"],
             "features": features,
         },
@@ -322,6 +323,8 @@ def make_parser():
     p.add_argument("--icon-color", type=palette._hex_arg, help="icon tint colour (default: text colour)")
     p.add_argument("--menu-opacity", type=palette._opacity_arg, help="glass menu opacity 0-100")
     p.add_argument("--sidebar-opacity", type=palette._opacity_arg, help="sidebar opacity 0-100")
+    p.add_argument("--frame-opacity", type=palette._opacity_arg,
+                   help="frame and docked sidebar opacity 0-100")
     p.add_argument("--radius", choices=palette.RADIUS_CHOICES, help="corner radius set")
     p.add_argument("--no-frame", action="store_true", help="disable the frame feature")
     p.add_argument("--no-transparent-newtab", action="store_true",

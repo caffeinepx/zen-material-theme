@@ -41,6 +41,7 @@ Look:
       --icon-color HEX     Tint icons this colour (default: the palette's text colour).
       --menu-opacity N     Glass menu opacity, 0-100                  (default: 74)
       --sidebar-opacity N  Floating sidebar opacity, 0-100            (default: 70)
+      --frame-opacity N    Frame & docked sidebar opacity, 0-100      (default: 100)
       --radius NAME        compact | default | round                  (default: default)
 
 Features (frame and transparent new tab are ON by default, the other two OFF):
@@ -114,6 +115,7 @@ PRESET=""
 ICON_COLOR=""
 MENU_OPACITY=""
 SIDEBAR_OPACITY=""
+FRAME_OPACITY=""
 RADIUS=""
 NO_FRAME=0
 NO_NEWTAB=0
@@ -146,6 +148,7 @@ while [[ $# -gt 0 ]]; do
     --icon-color|--icon-colour) need_value "$1" $#; ICON_COLOR="$2"; shift 2 ;;
     --menu-opacity) need_value "$1" $#; MENU_OPACITY="$2"; shift 2 ;;
     --sidebar-opacity) need_value "$1" $#; SIDEBAR_OPACITY="$2"; shift 2 ;;
+    --frame-opacity) need_value "$1" $#; FRAME_OPACITY="$2"; shift 2 ;;
     --radius) need_value "$1" $#; RADIUS="$2"; shift 2 ;;
     --no-frame) NO_FRAME=1; shift ;;
     --no-transparent-newtab) NO_NEWTAB=1; shift ;;
@@ -189,6 +192,7 @@ if [[ -n "$ICON_COLOR" ]]; then
 fi
 [[ -z "$MENU_OPACITY" ]] || check_percent "--menu-opacity" "$MENU_OPACITY"
 [[ -z "$SIDEBAR_OPACITY" ]] || check_percent "--sidebar-opacity" "$SIDEBAR_OPACITY"
+[[ -z "$FRAME_OPACITY" ]] || check_percent "--frame-opacity" "$FRAME_OPACITY"
 if [[ -n "$RADIUS" ]]; then
   case "$RADIUS" in
     compact|default|round) ;;
@@ -336,6 +340,7 @@ BUILD_ARGS=(--out "$STAGE" --icons "$ICONS")
 [[ -z "$ICON_COLOR" ]] || BUILD_ARGS+=(--icon-color "$ICON_COLOR")
 [[ -z "$MENU_OPACITY" ]] || BUILD_ARGS+=(--menu-opacity "$MENU_OPACITY")
 [[ -z "$SIDEBAR_OPACITY" ]] || BUILD_ARGS+=(--sidebar-opacity "$SIDEBAR_OPACITY")
+[[ -z "$FRAME_OPACITY" ]] || BUILD_ARGS+=(--frame-opacity "$FRAME_OPACITY")
 [[ -z "$RADIUS" ]] || BUILD_ARGS+=(--radius "$RADIUS")
 [[ "$NO_FRAME" -eq 0 ]] || BUILD_ARGS+=(--no-frame)
 [[ "$NO_NEWTAB" -eq 0 ]] || BUILD_ARGS+=(--no-transparent-newtab)
@@ -354,7 +359,7 @@ print("  icons:           %s" % o["icons"])
 print("  preset:          %s" % (o["preset"] or "(none)"))
 print("  seed colour:     %s" % o["seed"])
 print("  icon colour:     %s" % o["icon_hex"])
-print("  menu opacity:    %s    sidebar opacity: %s" % (o["menu_opacity"], o["sidebar_opacity"]))
+print("  menu opacity:    %s    sidebar opacity: %s    frame opacity: %s" % (o["menu_opacity"], o["sidebar_opacity"], o["frame_opacity"]))
 print("  radius:          %s" % o["radius"])
 print("  features:        %s" % (", ".join(on) or "none"))
 print("  files:           %d" % len(m["files"]))

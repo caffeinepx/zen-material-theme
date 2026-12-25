@@ -85,6 +85,7 @@ You can also pass the profile folder itself (the one with `prefs.js`); `chrome/`
 | `--icon-color HEX` | `rrggbb` or `rgb`, without the `#` | palette text colour | Tint colour for the icons. |
 | `--menu-opacity N` | 0-100 | 74 | Opacity of glass menus. |
 | `--sidebar-opacity N` | 0-100 | 70 | Opacity of the floating sidebar glass. |
+| `--frame-opacity N` | 0-100 | 100 | Opacity of the outer frame band and docked (non-compact) sidebar. |
 | `--radius NAME` | `compact`, `default`, `round` | `default` | Corner radius set. |
 | `--no-frame` | flag | frame on | Do not draw the frame band around the page. |
 | `--no-transparent-newtab` | flag | transparent on | New tab / home page uses the solid page colour instead of see-through. |
@@ -176,7 +177,7 @@ zen-material/
 
 ## Customising further
 
-- **Presets**: copy a file in `src/presets/` and edit it. Keys: `name`, `description`, `seed`, and optionally `menu_opacity`, `sidebar_opacity`, `radius`, `icon_color` and `overrides` (a map of `"--zm-variable": "css value"` that replaces generated palette values). Then `./install.sh -p "$CHROME" --preset my-preset`.
+- **Presets**: copy a file in `src/presets/` and edit it. Keys: `name`, `description`, `seed`, and optionally `menu_opacity`, `sidebar_opacity`, `frame_opacity`, `radius`, `icon_color` and `overrides` (a map of `"--zm-variable": "css value"` that replaces generated palette values). Then `./install.sh -p "$CHROME" --preset my-preset`.
 - **Palette**: `python3 scripts/palette.py --seed 4a90d9 --preview` shows the colours and text contrast; `python3 scripts/palette.py --check` verifies the Marble calibration and contrast for all presets; `--json` prints the values.
 - **Build by hand**: `python3 scripts/build.py --out /tmp/stage -i md3 --seed 4a90d9` builds the same files `install.sh` copies into your profile.
 - **Icons**: after changing which icon a menu item or button uses, run `python3 tools/gen_icons_css.py` to regenerate `src/chrome/icons.css`. To add a pack, see `src/icons/README.md`.
