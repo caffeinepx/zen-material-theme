@@ -36,6 +36,17 @@
   --toolbar-field-border-color: transparent !important;
 
   --focus-outline-color: var(--zm-accent-bright) !important;
+
+  /* Raised pill buttons (site data panel header: share, screenshot, boost, bookmark) */
+  --zen-raised-button-background: var(--zm-fill) !important;
+  --zen-raised-button-background-hover: var(--zm-fill-hover) !important;
+
+  /* Boost Zap bar at the bottom of the browser */
+  --zen-boosts-zap-bar-background: var(--zm-sidebar-solid) !important;
+  --zen-boosts-zap-bar-color: var(--zm-text) !important;
+  --zen-boosts-zap-bar-border-color: var(--zm-edge) !important;
+  --zen-boosts-zap-bar-button-color: var(--zm-text) !important;
+  --zen-boosts-zap-bar-focus-outline-color: var(--zm-accent-bright) !important;
 }
 
 body {
@@ -493,6 +504,174 @@ zen-library ::selection {
 /* @icons-end */
 }
 
+/* ==========================================================================
+   Zen Boost editor / share / receive windows & Zap bar
+   ========================================================================== */
+@-moz-document url-prefix("chrome://browser/content/zen-components/windows/zen-boost-") {
+  :root,
+  #zenBoostWindow {
+    color-scheme: dark !important;
+    --zen-boosts-primary-background: var(--zm-page) !important;
+    --zen-boosts-secondary-background: var(--zm-sidebar-solid) !important;
+    --zen-boosts-mica-background: var(--zm-sidebar-solid) !important;
+    --zen-boosts-primary-color: var(--zm-text) !important;
+    --zen-boosts-secondary-color: var(--zm-text-muted) !important;
+    --zen-boosts-button-background: var(--zm-fill) !important;
+    --mod-button-c1: var(--zm-fill) !important;
+    --mod-button-c2: var(--zm-fill) !important;
+    --zen-boosts-active-button-background: var(--zm-accent) !important;
+    --zen-boosts-active-button-hover-background: var(--zm-accent-hover) !important;
+    --zen-boosts-active-button-color: var(--zm-text) !important;
+    --zen-boosts-back-button-hover-background: var(--zm-fill-hover) !important;
+    --zen-boosts-magic-theme-background: var(--zm-fill) !important;
+    --zen-boosts-magic-theme-active-background: var(--zm-accent) !important;
+    --zen-boosts-font-wrapper-background: var(--zm-card) !important;
+    --zen-boosts-primary-border-color: var(--zm-edge) !important;
+    --zen-boosts-footer-background: var(--zm-sidebar-solid) !important;
+    --zen-boosts-color-picker-background: var(--zm-card) !important;
+    --zen-boosts-color-picker-pattern-color: var(--zm-edge-strong) !important;
+    --zen-boosts-code-tab-active-background: var(--zm-accent) !important;
+    --zen-boosts-intro-background: var(--zm-page) !important;
+    --zen-boosts-intro-accent-color: var(--zm-accent-bright) !important;
+    --zen-boosts-intro-actions-background: var(--zm-card) !important;
+    --zen-boosts-mode-button-color: var(--zm-text) !important;
+    --zen-boosts-name-hover-background: var(--zm-fill) !important;
+    --zen-boosts-color-slider-track-background: var(--zm-fill-hover) !important;
+    --zen-boosts-color-slider-thumb-background: var(--zm-text) !important;
+    --zen-boosts-color-slider-thumb-active-background: var(--zm-accent-light) !important;
+    --zen-boosts-color-slider-thumb-border-color: var(--zm-accent-bright) !important;
+    background-color: var(--zm-page) !important;
+    color: var(--zm-text) !important;
+  }
+
+  .mod-button[mode="blue"] {
+    --mod-button-c1: var(--zm-accent) !important;
+    --mod-button-c2: var(--zm-accent) !important;
+    color: var(--zm-text) !important;
+  }
+
+  #zen-boost-editor-root button,
+  #zen-boost-code-editor-root button,
+  #zen-boost-intro button {
+    border-radius: var(--zm-radius-item) !important;
+  }
+
+  #zen-boost-font-wrapper {
+    border-radius: calc(var(--zm-radius-item) + 2px) !important;
+    border: 1px solid var(--zm-edge) !important;
+  }
+
+  #zen-boost-code-editor {
+    background-color: var(--zm-page) !important;
+  }
+
+  /* Contrast / Brightness / Saturation sliders */
+  #zen-boost-advanced-color-options-panel input[type="range"] {
+    background-color: var(--zm-fill-hover) !important;
+    border-radius: var(--zm-radius-pill) !important;
+  }
+
+  #zen-boost-advanced-color-options-panel input[type="range"]::-moz-range-track {
+    background-color: var(--zm-fill-hover) !important;
+    border-radius: var(--zm-radius-pill) !important;
+  }
+
+  #zen-boost-advanced-color-options-panel input[type="range"]::-moz-range-progress {
+    background-color: var(--zm-accent-bright) !important;
+    border-radius: var(--zm-radius-pill) !important;
+  }
+
+  #zen-boost-advanced-color-options-panel input[type="range"]::-moz-range-thumb {
+    background-color: var(--zm-text) !important;
+    border: 2px solid var(--zm-accent-bright) !important;
+  }
+
+/* @icons-begin */
+  #zenBoostWindow button.subviewbutton > .button-box > .button-icon,
+  #zenBoostWindow button.subviewbutton > .toolbarbutton-icon {
+    width: var(--zm-icon-size) !important;
+    height: var(--zm-icon-size) !important;
+    object-fit: contain !important;
+  }
+  #zen-boost-close,
+  #zen-boost-js-notice-close,
+  #zen-boost-delete { list-style-image: url("icons/close.png") !important; }
+  #zen-boost-shuffle { list-style-image: url("icons/dice.png") !important; }
+  #zen-boost-magic-theme { list-style-image: url("icons/magic.png") !important; }
+  #zen-boost-invert { list-style-image: url("icons/swap.png") !important; }
+  #zen-boost-controls { list-style-image: url("icons/tune.png") !important; }
+  #zen-boost-disable { list-style-image: url("icons/private.png") !important; }
+  #zen-boost-zap { list-style-image: url("icons/cut.png") !important; }
+  #zen-boost-focus { list-style-image: url("icons/search.png") !important; }
+  #zen-boost-code { list-style-image: url("icons/code.png") !important; }
+  #zen-boost-share { list-style-image: url("icons/share.png") !important; }
+  #zen-boost-back { list-style-image: url("icons/back.png") !important; }
+  #zen-boost-css-picker { list-style-image: url("icons/eyedropper.png") !important; }
+  #zen-boost-css-inspector { list-style-image: url("icons/wrench.png") !important; }
+  #zen-boost-js-refresh { list-style-image: url("icons/reload.png") !important; }
+  #zen-boost-save { list-style-image: url("icons/download.png") !important; }
+  #zen-boost-load { list-style-image: url("icons/open.png") !important; }
+  #zen-boost-name-container {
+    background-image: url("icons/chevron-down.png") !important;
+    -moz-context-properties: none !important;
+  }
+/* @icons-end */
+}
+
+/* Zap bar buttons inside zen-zap-bar shadow DOM */
+.zen-zap-bar-done {
+  background: var(--zm-accent) !important;
+  color: var(--zm-text) !important;
+  border-radius: var(--zm-radius-item) !important;
+}
+
+.zen-zap-bar-done:hover {
+  background: var(--zm-accent-hover) !important;
+  filter: none !important;
+}
+
+.zen-zap-bar-unzap {
+  background: var(--zm-fill) !important;
+  color: var(--zm-text) !important;
+  border-radius: var(--zm-radius-item) !important;
+}
+
+.zen-zap-bar-unzap:hover {
+  background: var(--zm-fill-hover) !important;
+  filter: none !important;
+}
+
+/* Screenshots chrome top-right chooser ("Save visible" / "Save full page") */
+screenshots-buttons {
+  --panel-background-color: var(--zm-surface-opaque) !important;
+  --panel-text-color: var(--zm-text) !important;
+  --panel-border-radius: var(--zm-radius-menu) !important;
+  --screenshots-icon-background-color: var(--zm-card-hover) !important;
+  border: 1px solid var(--zm-edge) !important;
+}
+
+screenshots-buttons button#visible-page,
+screenshots-buttons button#full-page,
+#visible-page,
+#full-page {
+  background-color: var(--zm-fill) !important;
+  color: var(--zm-text) !important;
+  border: 1px solid var(--zm-edge) !important;
+  border-radius: var(--zm-radius-item) !important;
+}
+
+#visible-page:hover,
+#full-page:hover {
+  background-color: var(--zm-fill-hover) !important;
+  border-color: var(--zm-edge-strong) !important;
+}
+
+#visible-page:focus-visible,
+#full-page:focus-visible {
+  border-color: var(--zm-accent-bright) !important;
+  outline: none !important;
+}
+
 /* The frame band around the web page lives in features/frame.chrome.css
    (on by default; install.sh --no-frame leaves it out). */
 
@@ -605,8 +784,46 @@ menupopup :is(menu, menuitem)[disabled="true"] :is(label, .menu-text, .menu-icon
   color: var(--zm-text-disabled) !important;
 }
 
-/* Context menu: checked/radio items get the amber marker */
-menupopup menuitem:is([type="checkbox"], [type="radio"])[checked="true"] .menu-iconic-icon {
+/* Context menu: themed Material checkboxes & radios instead of grey GTK boxes */
+menupopup menuitem[type="checkbox"] > .menu-icon,
+menupopup menuitem[type="radio"] > .menu-icon {
+  appearance: none !important;
+  -moz-default-appearance: none !important;
+  visibility: inherit !important;
+  width: 15px !important;
+  height: 15px !important;
+  min-width: 15px !important;
+  min-height: 15px !important;
+  margin-inline-end: 10px !important;
+  border: 1.5px solid var(--zm-edge-strong) !important;
+  background-color: transparent !important;
+  box-sizing: border-box !important;
+}
+
+menupopup menuitem[type="checkbox"] > .menu-icon {
+  border-radius: 5px !important;
+}
+
+menupopup menuitem[type="radio"] > .menu-icon {
+  border-radius: var(--zm-radius-pill) !important;
+}
+
+menupopup menuitem[type="checkbox"][checked]:not([checked="false"]) > .menu-icon {
+  background-color: var(--zm-accent-bright) !important;
+  border-color: var(--zm-accent-bright) !important;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3.5 8.5L6.5 11.5L12.5 4.5' fill='none' stroke='%23111111' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") !important;
+  background-position: center !important;
+  background-repeat: no-repeat !important;
+  background-size: 12px 12px !important;
+}
+
+menupopup menuitem[type="radio"][checked]:not([checked="false"]) > .menu-icon {
+  background-color: var(--zm-accent-bright) !important;
+  border-color: var(--zm-accent-bright) !important;
+  box-shadow: inset 0 0 0 3px var(--zm-surface-opaque) !important;
+}
+
+menupopup menuitem:is([type="checkbox"], [type="radio"])[checked]:not([checked="false"]) .menu-iconic-icon {
   fill: var(--zm-accent-bright) !important;
 }
 
@@ -617,6 +834,11 @@ menuseparator {
   border: none !important;
   border-image: none !important;
   --panel-separator-color: var(--zm-separator) !important;
+}
+
+/* Collapse adjacent separators (e.g. New Tab container popup with no containers) */
+menupopup menuseparator + menuseparator {
+  display: none !important;
 }
 
 panel toolbarseparator {
@@ -631,12 +853,31 @@ panel .panel-button {
   border-radius: var(--zm-radius-item) !important;
 }
 
-panel :is(toolbarbutton, button, .subviewbutton, .panel-button):not([disabled]):hover {
+panel :is(toolbarbutton, button, .subviewbutton, .panel-button):not([disabled], .zen-raised-button):hover {
   background-color: var(--zm-fill) !important;
   color: var(--zm-text) !important;
 }
 
-panel :is(toolbarbutton, button, .subviewbutton, .panel-button):not([disabled]):hover:active {
+panel :is(toolbarbutton, button, .subviewbutton, .panel-button):not([disabled], .zen-raised-button):hover:active {
+  background-color: var(--zm-fill-hover) !important;
+}
+
+/* Site panel header pill buttons (Share, Screenshot, Boost, Bookmark):
+   paint the fill on ::before (the pill) and keep the outer button transparent
+   so hover doesn't draw a square box behind the pill. */
+panel .zen-raised-button,
+panel .zen-raised-button:hover,
+panel .zen-raised-button:hover:active {
+  background-color: transparent !important;
+  border-radius: var(--zm-radius-pill) !important;
+}
+
+panel .zen-raised-button::before {
+  background-color: var(--zm-fill) !important;
+  box-shadow: inset 0 0 0 1px var(--zm-fill-edge) !important;
+}
+
+panel .zen-raised-button:hover::before {
   background-color: var(--zm-fill-hover) !important;
 }
 

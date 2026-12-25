@@ -15,6 +15,7 @@
    ========================================================================== */
 @-moz-document url-prefix("about:"),
   url-prefix("chrome://browser/content/preferences"),
+  url-prefix("chrome://browser/content/screenshots"),
   url-prefix("chrome://mozapps/content/extensions"),
   url-prefix("chrome://mozapps/content/preferences"),
   url-prefix("chrome://mozapps/content/update"),
@@ -1145,5 +1146,72 @@ html[mozdisallowselectionprint] {
     --menuitem-thumbnailsView-icon: url("{{ICON_DATA_URI:spaces}}") !important;
     --menuitem-outlinesView-icon: url("{{ICON_DATA_URI:list}}") !important;
   }
+/* @icons-end */
+}
+
+/* ==========================================================================
+   Firefox Screenshots overlay (injected shadow DOM on web pages)
+   Scoped strictly under #screenshots-component so websites are untouched.
+   ========================================================================== */
+#screenshots-component {
+  color-scheme: dark !important;
+  --background-color-canvas: var(--zm-surface-opaque) !important;
+  --text-color: var(--zm-text) !important;
+  --border-color: var(--zm-edge) !important;
+  --button-background-color: var(--zm-fill) !important;
+  --button-background-color-hover: var(--zm-fill-hover) !important;
+  --button-background-color-active: var(--zm-fill-hover) !important;
+  --button-text-color: var(--zm-text) !important;
+  --button-text-color-hover: var(--zm-text) !important;
+  --button-border-color: transparent !important;
+  --button-background-color-primary: var(--zm-accent) !important;
+  --button-background-color-primary-hover: var(--zm-accent-hover) !important;
+  --button-background-color-primary-active: var(--zm-accent-hover) !important;
+  --button-text-color-primary: var(--zm-text) !important;
+  --button-text-color-primary-hover: var(--zm-text) !important;
+  --button-border-color-primary: transparent !important;
+  --focus-outline-color: var(--zm-accent-bright) !important;
+
+  #buttons-container {
+    background-color: var(--zm-surface-opaque) !important;
+    border: 1px solid var(--zm-edge) !important;
+    border-radius: var(--zm-radius-menu) !important;
+    padding: 6px !important;
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45) !important;
+  }
+
+  #selection-size {
+    background-color: var(--zm-surface-opaque) !important;
+    color: var(--zm-text) !important;
+    border: 1px solid var(--zm-edge) !important;
+    border-radius: var(--zm-radius-item) !important;
+    padding: 4px 10px !important;
+  }
+
+  .screenshots-button {
+    border-radius: var(--zm-radius-item) !important;
+    border: none !important;
+    color: var(--zm-text) !important;
+  }
+
+  #screenshots-cancel-button {
+    background-color: var(--zm-surface-opaque) !important;
+    color: var(--zm-text) !important;
+    border: 1px solid var(--zm-edge-strong) !important;
+    border-radius: var(--zm-radius-pill) !important;
+    padding: 8px 18px !important;
+  }
+
+  #screenshots-cancel-button:hover {
+    background-color: var(--zm-accent) !important;
+    border-color: var(--zm-accent-bright) !important;
+    color: var(--zm-text) !important;
+  }
+
+/* @icons-begin */
+  #cancel > img { content: url("{{ICON_DATA_URI:close}}") !important; }
+  #copy > img { content: url("{{ICON_DATA_URI:copy}}") !important; }
+  #download > img { content: url("{{ICON_DATA_URI:download}}") !important; }
+  #pop > img { content: url("{{ICON_DATA_URI:open}}") !important; }
 /* @icons-end */
 }
